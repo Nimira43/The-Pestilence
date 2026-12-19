@@ -1,0 +1,186 @@
+# The Pestilence: A Merchant’s World — Story Bible
+
+## by Nick Rabone
+
+19th December , 2026
+
+The characters, story, tone and rules for the game. The historical world it stands on is in *The Pestilence — The Merchant's World, 1348–1362*.
+
+## Premise
+
+A Coventry wool merchant has months of rumour and perhaps only weeks of real warning to protect his family from the pestilence. It is summer 1348. Walter de Hinckley knows every road from Lichfield to Worcester, and the news from Bristol reaches him before the disease does. His trade, his roads and his carts are what can save his household, and also how the pestilence travels. The story follows one family from the first rumour to the empty, changed world of 1350, and closes with the pestilence's return in 1361.
+
+**Logline:** *He knew the roads. So did the pestilence.*
+
+## Ground rules
+
+The story is told with respect: these were real people, and a real third of them died.
+
+1. **Nothing supernatural.** No visions that come true, no curses, no omens that work.
+2. **History is fixed.** Dates, prices, laws, places and recorded events follow *The Merchant's World*. Its tags carry over: Fact, Reasoned, Story.
+3. **Characters know only what 1349 knew.** They blame bad air, the planets or God. The game never says they are right, and never mocks them for it.
+4. **Death is shown as absence.** An empty stall, a shut door, an unreaped field, a name struck from a list. Never bodies as spectacle.
+5. **No right answer to the disease.** Nothing the player does cures anyone. Choices change who is with whom, what is left behind and how people are remembered.
+6. **Faith is taken seriously.** Prayer, confession, masses and the gild are how these people coped; the game treats them as comfort and duty, not superstition.
+7. **Quiet over loud.** Gooder's Coventry kept working: deeds witnessed, debts written, widows housed. The drama is in ordinary decisions.
+
+## The household
+
+All invented (Story), but each is built to fit what the records say about Coventry in 1349.
+
+| Name | Age | Who they are | What they want |
+| --- | --- | --- | --- |
+| **Walter de Hinckley** | 41 | Wool merchant, member of St Mary's gild. His father came from Hinckley in Leicestershire, so he carries the town's name, like half of Coventry's incomers. Holds one of Queen Isabella's quarter-acre plots in Little Park Street. | To keep his family alive without losing everything they have built |
+| **Alice** | 35 | His wife. Born at Fillongley in Arden, on the road north to Coleshill; her brother still farms there. Runs the house and the accounts when Walter travels. | To take the children to Fillongley, early |
+| **Joan** | 14 | Eldest daughter, quick with figures, nearly of an age to marry. | To be trusted with real decisions |
+| **Thomas** | 10 | Son and heir. Rides out with his father for the first time in summer 1348. | To be like his father |
+| **Margery** | 5 | Youngest. Too young to understand, old enough to remember. | (The epilogue: she is 17 in 1361) |
+| **Edith** | 63 | Walter's mother. Lived through the famine of 1315–17 and believes she has seen the worst God can send. | To die in her own bed, in Coventry |
+| **Hugh** | 17 | Walter's apprentice, from a Leicestershire village. Travels with him and carries the same risk. | His freedom of the town, and a girl in Spon Street |
+| **Maud** | 20 | Servant, born in Spon Street among the dyers and tanners. Her mother and brothers still live there. | To go home when it starts |
+
+Why this shape (Reasoned): a household spread across ages means the 1349 outbreak and the 1361 return both reach it; Alice's Arden family gives the story somewhere to run to; Maud's Spon Street family puts the worst-hit street of the town at the household's door.
+
+## The wider cast
+
+### Real people (background only)
+
+Real people appear only as the records show them: in office, witnessing deeds, dying when they died. The game gives them no invented words, motives or private lives.
+
+| Person | Role in the record | In the game |
+| --- | --- | --- |
+| Nicholas Michel | Mayor of Coventry in 1349; witnessed 135 deeds that year | Seen at St Mary's Hall, witnessing; the town still governed |
+| William Irreys | Prior of Coventry; died 29 July 1349 | His death is news; the bell tolls for him |
+| Richard de Keresley | Town bailiff; vanishes from the records in 1349 | A name that stops appearing |
+| John Prest | Merchant; founder of Corpus Christi gild; will of 1361 | A fellow gildsman; his will frames the epilogue |
+| Richard Stoke | Mayor; laid the first stone of the town wall, 1356 | The new world beginning |
+
+The private people Gooder found (Agnes Bower, the Skarnings, the orphan Joan de Arthingworth) are not used by name. Their choices inspire invented neighbours instead.
+
+### Invented neighbours (Story)
+
+- **Roger the baker and his wife Isabel,** Gosford Street. In May 1349 they give their bakehouse to the gild but keep the room they sleep in (after the Skarnings).
+- **Widow Agnes atte Well,** Little Park Street. Gives her house to the gild of St John and keeps only room for her bed (after Agnes Bower).
+- **A Bristol carter** who arrives in August 1348 with news, and is turned away at Bishop's Bar, or not.
+- **Walter's debtor,** a Lichfield wool-buyer who owes him for Whitsun fleeces, payable at Michaelmas 1349.
+- **Alice's brother John** at Fillongley, who may not want a merchant's household arriving from a town where people are dying.
+
+## Story structure
+
+Five acts and an epilogue, following the real timeline. Each act changes what the player can do and where they can go.
+
+1. **Rumour (June–December 1348).** Coventry at its most confident. Walter buys fleeces in Arden and takes Thomas on his first ride. The rain never stops. Word comes from Melcombe, then Bristol (and Gloucester shutting its gates), then London. In autumn a few unexplained deaths in Spon Street; nobody is sure. *Player learns: the roads, the trade, the town, the household.*
+2. **The Lull (winter 1348–49).** The deaths stop. Christmas, Candlemas. False hope, and the time to prepare. A trip north to Lichfield on the Gough road brings news through the cathedral of priests dying elsewhere. Alice wants to go to Fillongley now. *Player learns: news, rumour and preparation.*
+3. **The Great Death (March–May 1349).** It breaks out in Coventry. Deeds pile up at St Mary's Hall; neighbours give their houses to the gilds. Stay, flee or ride to Lichfield for the debt. Someone in the household falls ill. *The heart of the game: hard choices, no cure.*
+4. **The Empty Summer (June–December 1349).** The Prior dies; the mills stand idle for want of millers; a horse sells for half a mark; sheep die in the pastures; the harvest stands unreaped. Walter counts what is left. *Player learns: what survives, and what it is now worth.*
+5. **The New World (1350–1356).** Labour is scarce and wages illegal but paid; land and houses are cheap. Coventry recovers fast. The town is united in 1355 and the first stone of the wall is laid in 1356. *Player chooses: rebuild, profit or give back.*
+6. **Epilogue: The Second Pestilence (1361).** Twelve years on, it returns. Margery is 17. A gildsman makes his will. The story ends on what this family has become.
+
+## Choices and themes
+
+The central theme: **the merchant's strengths are also his danger.** Knowing the roads, hearing news first and having a cart are what make him able to save his family and what make him carry the pestilence.
+
+| Choice | When | What it costs either way |
+| --- | --- | --- |
+| Turn away the Bristol carter, or let him in and hear the news | Act 1 | Knowledge against contact |
+| Send the children to Fillongley early, or keep the family together | Act 2 | Their safety against Alice's brother's welcome, and Walter's trade |
+| Ride to Lichfield to collect the debt | Act 2–3 | Without it the household is poor; with it Walter is on the road at the worst time |
+| Let Maud go home to Spon Street | Act 3 | Kindness to her against bringing it back to the house |
+| Nurse the sick one at home, or move the others out | Act 3 | Love and duty against the rest of the family |
+| The gild bargain: give the house, keep the family in it | Act 3 | Security for a widow against the family's inheritance |
+| Pay labourers above the lawful wage | Act 5 | Get the work done, or keep the law |
+| Buy empty houses and land cheaply | Act 5 | Profit from neighbours' deaths, or leave them to the gild and the poor |
+
+Other themes: duty against survival; faith under strain; what is owed to neighbours; how ordinary people kept order when everything else was failing.
+
+## Motifs and recurring images
+
+- **Rain.** The wet of 1348 runs through Acts 1 and 2. When it stops in spring 1349, the pestilence comes.
+- **The bell.** A church bell tolling for the dead marks each loss. By May it rarely stops.
+- **The wool sack and the tally stick.** Walter's trade; what he counts, and later who he counts.
+- **The bars across the roads.** Bishop's Bar, Spon Street Bar, the New Gate in Gosford: thresholds to cross or close.
+- **The room kept back.** People give their houses to the gild but keep the chamber they sleep in. The last private space.
+- **Names struck through.** Lists of names (councillors, tenants, gild members) with lines through them.
+- **Michaelmas.** The quarter day when debts fall due. A promise of a future that may not come.
+- **The first stone.** The wall begun in 1356: the town choosing to go on.
+
+## Language, names and look
+
+### How people speak
+
+Dialogue is modern, plain English with period words, not mock-Middle English. *Thou* only between family and close friends; *you* everywhere else. Titles: Master Walter, Mistress Alice, Father (to a priest), my lord Prior.
+
+| Use | Avoid |
+| --- | --- |
+| the pestilence, the great death, the mortality | the Black Death, the plague, infection, germs |
+| corrupt air, God's wrath, the stars | rats, fleas, contagion |
+| shillings, pence, a mark (13s 4d), half a mark | pounds for everyday sums |
+| gild, gild pall, the freedom of the town | guild (modern spelling) |
+| Bishop's Bar, Spon Street Bar | town gates, city walls (not built yet) |
+
+**Time** is told by feasts, not dates: Candlemas (2 Feb), Lady Day (25 Mar), Easter, Whitsun, Midsummer (24 Jun), Michaelmas (29 Sep), All Saints (1 Nov), Martinmas (11 Nov), Christmas.
+
+### Names
+
+Taken from the kind found in Coventry's 1349 deeds. Men: John, William, Richard, Robert, Nicholas, Henry, Thomas, Roger, Hugh, Walter. Women: Joan, Agnes, Alice, Isabel, Lucy, Matilda or Maud, Margery, Emma, Mariota. Surnames from a place (de Arley, de Keresley, de Hinckley), a trade (le Spicer, le Deyster, le Smyth, le Chawner) or a landmark (atte Well, atte Cross).
+
+### Fonts
+
+All free (SIL Open Font License, on Google Fonts); self-host the .woff2 files.
+
+| Role | Font | Why |
+| --- | --- | --- |
+| Title and act cards only | **UnifrakturMaguntia** | Blackletter: the look of 14th-century book hands. Hard to read in quantity, so use sparingly |
+| Headings, names, UI labels | **IM Fell English** (and **IM Fell English SC** for small capitals) | Old, slightly rough printed type; feels period without strain |
+| Dialogue and long text | **EB Garamond** | Classic and very readable at small canvas sizes |
+
+Canvas note: the canvas does not wait for web fonts. Load them first with `document.fonts.load('16px "EB Garamond"')` (and the others) before the first draw, or text falls back to a system font.
+
+## What never appears
+
+- Beaked plague doctors (a 17th-century costume).
+- Anything supernatural: working omens, visions, curses, a personified Death.
+- Rats as monsters, or swarms (that is *A Plague Tale*).
+- Gore, corpse heaps or close-ups of buboes for effect.
+- Characters who understand germs, fleas or quarantine in modern terms.
+- Mockery of faith, or priests as villains by default.
+- Real private individuals from the records portrayed by name.
+- A cure, a winning strategy or a score for survivors.
+
+## Endings
+
+There is no winning ending. Who lives is partly chance, as it was. Endings are judged by what the family did, not by who survived.
+
+| Ending | Roughly how it is reached |
+| --- | --- |
+| **The house stands** | Household kept together in Coventry; the gild bargain made; trade rebuilt by 1356 |
+| **Arden** | The family leaves the town for Fillongley and stays on the land |
+| **The new man** | Walter prospers from cheap land and scarce labour, at a cost to how neighbours remember him |
+| **The widow's house** | Walter dies; Alice holds the household together through the gild |
+| **Struck through** | The household does not survive; the epilogue is told by whoever is left: a neighbour, Hugh, or the gild's register |
+
+## Design decisions
+
+1. **Play follows the head of the household.** You play Walter. If he is away, sick or dead, control passes to whoever runs the household next: Alice, then Joan or Hugh. A death is a turning point in the story, never game over.
+2. **Played straight: chance decides who lives.** Choices change the hidden odds (each journey, market, guest and sickbed adds exposure), but nothing guarantees survival and the odds are never shown. A player’s 2026 knowledge may help a little and is never enough. Anyone can die through no fault of their own, and the whole household can die. If no one is left, the story is finished by a neighbour or the gild’s register (the *Struck through* ending). Across many playthroughs, about a quarter to a third of the household should die, matching Coventry’s property owners in 1349.
+3. **Length: a compact narrative game of about 3–5 hours.** Time moves at different speeds: Acts 1 and 3 day by day around key events (Act 3 the longest), Acts 2 and 4 in weeks, Act 5 in seasons.
+4. **A short playable epilogue (10–15 minutes).** One summer day in 1361, played by whoever leads the household then. The same streets as the opening, the new wall rising, the pestilence back; it ends with a will made or a name written in the gild register.
+
+## Title and look
+
+- **Title:** *The Pestilence: A Merchant’s World.* “The pestilence” is what English people called it at the time; “A Merchant’s World” marks this as one family’s story among thousands. The research doc keeps the name *The Merchant’s World*.
+- **Title screen:** “The Pestilence” in UnifrakturMaguntia, parchment on a rainy dark with a faint hearth glow; a ruled line with a lozenge; *A Merchant’s World* in IM Fell English italic; *Coventry, in the summer of 1348* in EB Garamond italic.
+- **The view:** overhead, Unfriþ-style, under an overcast grey wash with rain always falling in 1348. Light comes only from hearths and rushlights in windows.
+- **Colours:** muted Arden greens, mud-brown tracks, thatch, grey stone, parchment and ink for every panel. Walter wears Coventry blue and rides a bay; Thomas wears russet on a lighter pony.
+- **Text on screen:** a parchment panel with the date by feast and the place name; place names drift in large as you arrive; story cards open and close each scene, headed in blackletter.
+
+## Scenes
+
+| # | Scene | When | Status |
+| --- | --- | --- | --- |
+| 1 | **The first ride.** Walter and Thomas ride from Bishop’s Bar through Keresley and Corley to John’s farm at Fillongley. Sheep, ox carts of wool, rain. Ends: *“Nobody in Arden has heard of anything else. Not yet.”* | Midsummer 1348 | Built (first playable slice) |
+| 2 | **The carrier.** A carrier on the Worcester road stops at Bishop’s Bar with news of Bristol, and of Gloucester shutting its gates. Walter chooses whether to listen, and how close to stand. | Late August 1348 | Next |
+| 3 | **The London road.** Riders come up from Daventry: it is in London. | November 1348 | Planned |
+| 4 | **Spon Street.** Unexplained deaths among the dyers; Maud’s family. Nobody is sure what it is. | Autumn 1348 | Planned |
+
+No scene may carry news before it could have arrived: the pestilence landed at Melcombe around 24 June 1348, so the first ride, at Midsummer, carries none.

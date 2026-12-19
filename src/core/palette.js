@@ -1,0 +1,55 @@
+// The colours of Arden in a wet summer, 1348. Muted, earthy, overcast.
+
+const colours = {
+  // land
+  'arden-field': '#3f4a2c',
+  'arden-field-2': '#47532f',
+  'arden-furrow': '#2f3920',
+  'arden-hedge': '#26341b',
+  'arden-hedge-leaf': '#3a4f27',
+  'arden-mud': '#4f3e2c',
+  'arden-track': '#665140',
+  'arden-rut': '#4a3a2a',
+  'arden-puddle': '#56656a',
+  'arden-water': '#2c4049',
+  'arden-water-line': '#46606a',
+  // wood pasture
+  'wood-950': '#1b2614',
+  'wood-800': '#2a3b1e',
+  'wood-600': '#3b5127',
+  'wood-moss': '#6a783a',
+  // buildings
+  thatch: '#8a7347',
+  'thatch-dark': '#5f4d2f',
+  stone: '#8b857a',
+  'stone-dark': '#5c574e',
+  timber: '#5a3f28',
+  limewash: '#cdc3a8',
+  soot: '#141210',
+  // light and people
+  rushlight: '#e8a845',
+  parchment: '#e9dcc0',
+  'parchment-dark': '#cbb994',
+  ink: '#2a2018',
+  'coventry-blue': '#2f4a6e',
+  russet: '#7a3b2a',
+  horse: '#5b3a22',
+  pony: '#8a6a48',
+  fleece: '#d6cdb7',
+  'fleece-head': '#2a2420',
+  rain: '#9aa6a8',
+}
+
+export const palette = {
+  get(name) {
+    const c = colours[name]
+    if (!c) throw new Error(`No colour called "${name}"`)
+    return c
+  },
+}
+
+// '#rrggbb' plus an alpha → 'rgba(...)'
+export function withAlpha(hex, a) {
+  const n = parseInt(hex.slice(1), 16)
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`
+}
