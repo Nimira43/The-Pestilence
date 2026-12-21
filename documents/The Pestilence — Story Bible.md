@@ -2,8 +2,6 @@
 
 ## by Nick Rabone
 
-19th December , 2026
-
 The characters, story, tone and rules for the game. The historical world it stands on is in *The Pestilence — The Merchant's World, 1348–1362*.
 
 ## Premise
@@ -178,9 +176,22 @@ There is no winning ending. Who lives is partly chance, as it was. Endings are j
 
 | # | Scene | When | Status |
 | --- | --- | --- | --- |
-| 1 | **The first ride.** Walter and Thomas ride from Bishop’s Bar through Keresley and Corley to John’s farm at Fillongley. Sheep, ox carts of wool, rain. Ends: *“Nobody in Arden has heard of anything else. Not yet.”* | Midsummer 1348 | Built (first playable slice) |
-| 2 | **The carrier.** A carrier on the Worcester road stops at Bishop’s Bar with news of Bristol, and of Gloucester shutting its gates. Walter chooses whether to listen, and how close to stand. | Late August 1348 | Next |
+| 1 | **The first ride.** Walter and Thomas ride from Bishop’s Bar through Keresley and Corley to John’s farm at Fillongley. Sheep, ox carts of wool, rain. Ends: *“Nobody in Arden has heard of anything else. Not yet.”* | Midsummer 1348 | Built |
+| — | **The Weeks of Rain** (interlude). The feasts appear one by one: the ride home; St Swithun, the hay spoiling; Lammas, small grey loaves blessed at St Michael’s; the Assumption, *“Far to the south-west, in Bristol, men begin to die”*; St Bartholomew, Roger’s message about the blue cloth. | Midsummer to 24 August 1348 | Built |
+| 2 | **The carrier.** It opens at home in Little Park Street, where the player first meets the household: Alice at her accounts, Edith by the hearth remembering the famine, Joan with the tallies, Thomas, Margery, Hugh in the shop. Maud asks to come to Spon Street to see her mother. On Spon Street, Roger le Deyster cannot dry the cloth; a carrier comes in on the Worcester road at **Spon Street Bar** with news of Bristol. What Walter hears depends on how close he stands, and standing close is recorded as hidden exposure. Ends with the choice of what to tell Alice. | St Bartholomew (24 August) 1348 | Built |
 | 3 | **The London road.** Riders come up from Daventry: it is in London. | November 1348 | Planned |
 | 4 | **Spon Street.** Unexplained deaths among the dyers; Maud’s family. Nobody is sure what it is. | Autumn 1348 | Planned |
+
+Scene rule: introduce people in play before the story leans on them. Each change of time or place gets a bridge: an interlude, or a scene that starts where the last one left the household.
+
+Why Spon Street Bar, not Bishop’s Bar (Reasoned): the Worcester road most likely entered Coventry from the west at Spon End, and Bishop’s Bar faced north towards Lichfield.
+
+### How scene 2 plays
+
+- **Speech:** one voice at a time. Each line appears in a parchment bubble beside the speaker, with their name, always kept on screen and clear of the HUD. Space or Enter moves on to the next line.
+- **Hearing:** within arm’s reach every word; further back, words drop out and become “…”; out of earshot, only a small bubble showing someone is talking.
+- **What the household knows:** lines heard clearly (Bristol, the swellings, the burials, Gloucester) are remembered and shape later text and choices.
+- **Hidden exposure:** time close to the carrier, and in the press of the crowd, is recorded and never shown.
+- **The choice:** having heard most of it, *tell Alice everything* or *say nothing yet*; having heard scraps, *tell Alice what little you heard* (only the words actually caught) or *say nothing*. The answer is stored for later scenes.
 
 No scene may carry news before it could have arrived: the pestilence landed at Melcombe around 24 June 1348, so the first ride, at Midsummer, carries none.

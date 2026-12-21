@@ -1,0 +1,116 @@
+// An interlude between scenes: the weeks passing, told by the feasts of the church year.
+// Each entry appears in turn, like lines added to a calendar. Enter goes on.
+
+import { VIEW_W, VIEW_H } from '../core/display.js'
+import { FONT } from '../core/fonts.js'
+import { palette, withAlpha } from '../core/palette.js'
+import { input } from '../core/input.js'
+import { createRain } from '../world/rain.js'
+import { wrap } from '../ui/text.js'
+
+const STEP = 1.6 // seconds between entries
+
+export function createInterlude({ heading, entries, onDone }) {
+  let t = 0
+  const rain = createRain(200)
+  const shown = () => Math.min(entries.length, Math.floor(t / STEP) + 1)
+
+  return {
+    update(dt) {
+      t += dt
+      rain.update(dt)
+      const all = shown() >= entries.length
+      if (input.pressed('Enter') || input.pressed('Space')) {
+        if (all && t > entries.length * STEP - 0.5) onDone()
+        else t = entries.length * STEP // show everything at once
+      }
+    },
+
+    draw(ctx) {
+      const parchment = palette.get('parchment')
+      const dim = palette.get('parchment-dark')
+      ctx.fillStyle = '#0e0c0a'
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H)
+      rain.draw(ctx, 0.14)
+
+      ctx.textAlign = 'center'
+      ctx.fillStyle = parchment
+      ctx.font = `64px ${FONT.title}`
+      ctx.fillText(heading, VIEW_W / 2, 100)
+      ctx.strokeStyle = withAlpha(dim, 0.6)
+      ctx.beginPath()
+      ctx.moveTo(VIEW_W / 2 - 180, 126)
+      ctx.lineTo(VIEW_W / 2 + 180, 126)
+      ctx.stroke()
+      ctx.textAlign = 'left'
+
+      // the calendar: feast on the left, what happened on the right
+      let y = 180
+      const n = shown()
+      for (let k = 0; k < n; k++) {
+        const e = entries[k]
+        const age = t - k * STEP
+        ctx.globalAlpha = Math.min(1, age / 0.8)
+        ctx.fillStyle = e.mark ? palette.get('rushlight') : dim
+        ctx.font = `21px ${FONT.heading}`
+        ctx.textAlign = 'right'
+        ctx.fillText(e.feast, 330, y)
+        ctx.font = `italic 14px ${FONT.heading}`
+        ctx.fillStyle = withAlpha(dim, 0.7)
+        ctx.fillText(e.date, 330, y + 20)
+        ctx.textAlign = 'left'
+        ctx.fillStyle = e.mark ? palette.get('rushlight') : parchment
+        ctx.font = `20px ${FONT.body}`
+        const lines = wrap(ctx, e.text, 480)
+        lines.forEach((l, j) => ctx.fillText(l, 362, y + j * 25))
+        y += Math.max(54, lines.length * 25 + 26)
+      }
+      ctx.globalAlpha = 1
+
+      if (n >= entries.length && t > entries.length * STEP - 0.5) {
+        ctx.textAlign = 'center'
+        ctx.globalAlpha = 0.5 + 0.3 * Math.sin(t * 2.2)
+        ctx.fillStyle = parchment
+        ctx.font = `italic 17px ${FONT.heading}`
+        ctx.fillText('Enter to go on', VIEW_W / 2, VIEW_H - 36)
+        ctx.globalAlpha = 1
+        ctx.textAlign = 'left'
+      }
+    },
+  }
+}
+
+// Midsummer to St Bartholomew, 1348.
+// Fact: the rains of 1348; Lammas loaves of the first wheat blessed in church; the pestilence
+// in Bristol around the Assumption. Reasoned: hay spoiling in a wet summer. Story: the rest.
+export const WEEKS_OF_RAIN = {
+  heading: 'The Weeks of Rain',
+  entries: [
+    {
+      feast: 'Midsummer',
+      date: '24 June 1348',
+      text: 'Walter and Thomas ride home from Fillongley, wet to the skin.',
+    },
+    {
+      feast: 'St Swithun',
+      date: '15 July',
+      text: 'Still the rain. The hay lies spoiling in the Arden meadows.',
+    },
+    {
+      feast: 'Lammas',
+      date: '1 August',
+      text: 'Loaves of the first wheat, small and grey, are blessed at St Michael\u2019s.',
+    },
+    {
+      feast: 'The Assumption',
+      date: '15 August',
+      text: 'Far to the south-west, in Bristol, men begin to die.',
+      mark: true,
+    },
+    {
+      feast: 'St Bartholomew',
+      date: '24 August',
+      text: 'Roger le Deyster sends word to Little Park Street: come and see about the blue cloth.',
+    },
+  ],
+}

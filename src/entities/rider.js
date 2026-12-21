@@ -1,10 +1,9 @@
 // A rider seen from above: horse, cloak, hood. Walter is steered by the player;
 // Thomas follows his father's trail on a pony.
 
-import { TILE } from '../core/display.js'
 import { palette, withAlpha } from '../core/palette.js'
 
-const RADIUS = 5 // collision radius in pixels
+import { moveBody, follow as followTrail } from './movement.js'
 
 export function createRider({ x, y, cloak, horse, speed = 95, scale = 1 }) {
   return {
@@ -13,6 +12,7 @@ export function createRider({ x, y, cloak, horse, speed = 95, scale = 1 }) {
     angle: Math.PI, // facing west, away from Coventry
     moving: false,
     stride: 0,
+    radius: 5,
     cloak,
     horse,
     speed,
@@ -22,79 +22,10 @@ export function createRider({ x, y, cloak, horse, speed = 95, scale = 1 }) {
 
 // Move by player input, sliding along anything solid.
 export function steer(rider, map, axis, dt) {
-  let { x: ax, y: ay } = axis
-  rider.moving = ax !== 0 || ay !== 0
-  if (!rider.moving) return
-  const len = Math.hypot(ax, ay)
-  ax /= len
-  ay /= len
-  const terrain = map.speedAt(
-    Math.floor(rider.x / TILE),
-    Math.floor(rider.y / TILE),
-  )
-  const step = rider.speed * terrain * dt
-  const nx = rider.x + ax * step
-  if (!blocked(map, nx, rider.y)) rider.x = nx
-  else if (ay === 0) slide(rider, map, 'y', nx, step)
-  const ny = rider.y + ay * step
-  if (!blocked(map, rider.x, ny)) rider.y = ny
-  else if (ax === 0) slide(rider, map, 'x', ny, step)
-  rider.angle = Math.atan2(ay, ax)
-  rider.stride += step
+  moveBody(rider, map, axis.x, axis.y, dt)
 }
 
-// Follow a leader's trail, keeping a distance behind.
-export function follow(rider, trail, gap) {
-  // walk back along the trail until `gap` pixels from its newest point
-  let need = gap
-  for (let i = trail.length - 1; i > 0; i--) {
-    const a = trail[i]
-    const b = trail[i - 1]
-    const d = Math.hypot(a.x - b.x, a.y - b.y)
-    if (d >= need) {
-      const t = need / d
-      const tx = a.x + (b.x - a.x) * t
-      const ty = a.y + (b.y - a.y) * t
-      const moved = Math.hypot(tx - rider.x, ty - rider.y)
-      rider.moving = moved > 0.05
-      if (rider.moving) rider.angle = Math.atan2(ty - rider.y, tx - rider.x)
-      rider.stride += moved
-      rider.x = tx
-      rider.y = ty
-      return
-    }
-    need -= d
-  }
-  rider.moving = false
-}
-
-// Corner sliding: when a straight move is blocked, look a few pixels to either side;
-// if the way is clear there, ease the rider across so bends don't snag.
-function slide(rider, map, axis, target, step) {
-  for (let k = 1; k <= 8; k++) {
-    for (const sign of [-1, 1]) {
-      const off = sign * k
-      const clear =
-        axis === 'y'
-          ? !blocked(map, target, rider.y + off)
-          : !blocked(map, rider.x + off, target)
-      if (clear) {
-        rider[axis] += sign * Math.min(step, k)
-        return
-      }
-    }
-  }
-}
-
-function blocked(map, x, y) {
-  const x0 = Math.floor((x - RADIUS) / TILE)
-  const x1 = Math.floor((x + RADIUS) / TILE)
-  const y0 = Math.floor((y - RADIUS) / TILE)
-  const y1 = Math.floor((y + RADIUS) / TILE)
-  for (let ty = y0; ty <= y1; ty++)
-    for (let tx = x0; tx <= x1; tx++) if (map.isSolid(tx, ty)) return true
-  return false
-}
+export const follow = followTrail
 
 export function drawRider(ctx, rider, cam) {
   const s = rider.scale

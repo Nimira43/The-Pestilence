@@ -31,7 +31,7 @@ const ENDING =
   'John\u2019s door is open and the hearth is lit. Thomas is soaked to the skin and grinning.\n\n' +
   'Over supper John talks of the hay, the rain and the price of wool. Nobody in Arden has heard of anything else. Not yet.'
 
-export function createJourneyScene({ seed, onRestart }) {
+export function createJourneyScene({ seed, onRestart, onComplete }) {
   const level = generateValidArden(seed)
   const { map } = level
   const renderer = createArdenRenderer(level)
@@ -118,7 +118,8 @@ export function createJourneyScene({ seed, onRestart }) {
           phaseTime = 0
         }
       } else if (phase === 'arrived') {
-        if (phaseTime > 1 && input.pressed('Enter')) onRestart(seed + 1)
+        if (phaseTime > 1 && input.pressed('Enter')) onComplete()
+        else if (phaseTime > 1 && input.pressed('KeyR')) onRestart(seed + 1)
       }
       updateCamera()
     },
@@ -153,7 +154,7 @@ export function createJourneyScene({ seed, onRestart }) {
       drawHud(ctx)
       if (phase === 'intro') drawCard(ctx, 'Arden', INTRO, 'Arrow keys or WASD to ride \u00b7 any key to begin')
       if (phase === 'arrived')
-        drawCard(ctx, 'Fillongley', ENDING, 'End of the first ride \u00b7 Enter to ride the road again')
+        drawCard(ctx, 'Fillongley', ENDING, 'Enter to go on \u00b7 R to ride the road again')
     },
   }
 

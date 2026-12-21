@@ -1,9 +1,15 @@
 # The Pestilence: A Merchant's World
 
-## by Nick Rabone
+## Scenes so far
 
-First playable slice: Midsummer 1348. Walter de Hinckley rides out of Coventry through
-Bishop's Bar with his son Thomas, across Arden to his brother-in-law's farm at Fillongley.
+1. **The first ride** (Midsummer 1348). Walter de Hinckley rides out of Coventry through
+   Bishop's Bar with his son Thomas, across Arden to his brother-in-law's farm at Fillongley.
+   - *The Weeks of Rain* — an interlude: Midsummer to St Bartholomew, told by the feasts.
+2. **The carrier** (St Bartholomew, late August 1348). At home in Little Park Street you meet
+   the household; Maud asks to come to Spon Street to see her mother. On Spon Street, among the
+   dyers and tanners, a carrier comes in on the Worcester road with news of Bristol. What Walter
+   hears depends on how close he stands; how close he stands is recorded as hidden exposure.
+   Then: what to tell Alice.
 
 ## Run
 
@@ -12,16 +18,40 @@ npm install
 npm run dev
 ```
 
-Arrow keys or WASD to ride. Add `?seed=1234` to the URL for a different map.
+Arrow keys or WASD to move. URL options:
+
+- `?seed=1234` a different map
+- `?scene=2` start at the interlude; `?scene=home` or `?scene=spon` to jump straight in
+- `?speed=3` run time faster (for testing)
+
+In the browser console, `__household` shows the household's state, including the hidden
+exposure figures, and `__scene` the current scene.
 
 ## Layout
 
-- `src/core/` display sizes, seeded random, palette, keyboard input, fonts
+- `src/core/` display sizes, seeded random, palette, keyboard input, fonts, household state
 - `src/world/` tiles, tilemap, pathfinding, the Arden generator and renderer
   (adapted from Unfriþ's `countryGen.js` and `countryRenderer.js`)
-- `src/entities/` riders (Walter steered, Thomas following), sheep, carts
-- `src/scenes/` title screen and the journey
-- `src/ui/` parchment panels and wrapped text
+- `src/world/sponGen.js`, `sponRenderer.js` Spon Street: houses, yards, dye vats, tenter frames,
+  the bar at Spon End and the River Sherbourne; `rain.js` shared rain
+- `src/entities/` riders, people on foot, shared movement (collision, corner sliding,
+  following), sheep, carts
+- `src/world/home.js` Walter's house in Little Park Street (map and drawing)
+- `src/scenes/` title screen, the first ride (`journey.js`), the interlude (`interlude.js`),
+  the house (`home.js`), Spon Street (`sponStreet.js`)
+- `src/ui/` parchment panels and wrapped text; `speech.js` (hearing by distance);
+  `choice.js` (choice cards)
+
+## How speech works
+
+Conversations are queued and play one line at a time, so voices never overlap. Each line
+appears in a parchment bubble beside the speaker, with their name, kept on screen and clear of
+the HUD. Space or Enter moves on to the next line.
+
+Within 70 px every word is heard; from 70 to 190 px words drop out, short ones first, and become
+"…"; beyond that you see only that someone is talking. A line can carry a key (such as
+`bristol`); hearing it clearly adds the key to what the household knows, and later text and
+choices depend on it. Shouts carry further (`loud`).
 
 Fonts (SIL Open Font License, self-hosted via @fontsource): UnifrakturMaguntia for
 titles, IM Fell English for headings and place names, EB Garamond for text.

@@ -38,6 +38,33 @@ const colours = {
   fleece: '#d6cdb7',
   'fleece-head': '#2a2420',
   rain: '#9aa6a8',
+  // the town
+  yard: '#4a3f30',
+  'yard-straw': '#7a6a45',
+  'roof-tile': '#7a4a34',
+  wattle: '#5e4a30',
+  // dyes: woad, madder, weld, and the tanners' ooze
+  woad: '#2d4a78',
+  madder: '#8a2e24',
+  weld: '#a8902c',
+  'tan-pit': '#3a2a1a',
+  // people
+  skin: '#c9a27e',
+  coif: '#ddd3bd',
+  'cloak-brown': '#5a4632',
+  'cloak-green': '#3f5236',
+  'cloak-grey': '#6b6660',
+  'cloak-ochre': '#8a6a32',
+  'maud-red': '#8a4a3a',
+  // indoors
+  rushes: '#6e6240',
+  'rushes-light': '#8c7d52',
+  plaster: '#bfb59a',
+  fire: '#e0702a',
+  'alice-green': '#3d5a48',
+  'edith-grey': '#56524c',
+  'joan-blue': '#5a6e8a',
+  'hugh-brown': '#6a5030',
 }
 
 export const palette = {
