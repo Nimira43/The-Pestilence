@@ -10,6 +10,12 @@
    dyers and tanners, a carrier comes in on the Worcester road with news of Bristol. What Walter
    hears depends on how close he stands; how close he stands is recorded as hidden exposure.
    Then: what to tell Alice.
+   - *The Turning of the Year* — an interlude: Michaelmas to Martinmas.
+3. **The gild** (Martinmas, 11 November 1348). Walter and Alice at the gild of St Mary's
+   Martinmas gathering in St Mary's Hall: a brother back from London, an argument about closing
+   the bars, the chaplain, the master's promise to widows and children. Alice's words on the way
+   out depend on what Walter told her in August. Home that evening, the household round the
+   hearth, and the first real decision: send the children to Fillongley now, or wait.
 
 ## Run
 
@@ -21,7 +27,8 @@ npm run dev
 Arrow keys or WASD to move. URL options:
 
 - `?seed=1234` a different map
-- `?scene=2` start at the interlude; `?scene=home` or `?scene=spon` to jump straight in
+- `?scene=2` or `?scene=3` start at that scene's interlude; `?scene=home`, `spon`, `gild` or
+  `evening` to jump straight in
 - `?speed=3` run time faster (for testing)
 
 In the browser console, `__household` shows the household's state, including the hidden
@@ -37,8 +44,11 @@ exposure figures, and `__scene` the current scene.
 - `src/entities/` riders, people on foot, shared movement (collision, corner sliding,
   following), sheep, carts
 - `src/world/home.js` Walter's house in Little Park Street (map and drawing)
+- `src/world/gildhall.js` St Mary's Hall, Bayley Lane (map and drawing)
 - `src/scenes/` title screen, the first ride (`journey.js`), the interlude (`interlude.js`),
-  the house (`home.js`), Spon Street (`sponStreet.js`)
+  the house (`home.js`), Spon Street (`sponStreet.js`), the gild (`gild.js`), the evening
+  at home (`homeEvening.js`)
+- `src/ui/hud.js` shared date-and-place panel, vignette, fades, end cards, murmurs
 - `src/ui/` parchment panels and wrapped text; `speech.js` (hearing by distance);
   `choice.js` (choice cards)
 

@@ -2,6 +2,8 @@
 
 ## by Nick Rabone
 
+22 December 2026
+
 The characters, story, tone and rules for the game. The historical world it stands on is in *The Pestilence — The Merchant's World, 1348–1362*.
 
 ## Premise
@@ -9,6 +11,18 @@ The characters, story, tone and rules for the game. The historical world it stan
 A Coventry wool merchant has months of rumour and perhaps only weeks of real warning to protect his family from the pestilence. It is summer 1348. Walter de Hinckley knows every road from Lichfield to Worcester, and the news from Bristol reaches him before the disease does. His trade, his roads and his carts are what can save his household, and also how the pestilence travels. The story follows one family from the first rumour to the empty, changed world of 1350, and closes with the pestilence's return in 1361.
 
 **Logline:** *He knew the roads. So did the pestilence.*
+
+## A living story book
+
+The game is a living story book: a book of hours whose pages you can step into and walk about in. Everything added should feel like part of that book.
+
+- **Interludes are turning pages.** Time passes on a dark page, the feasts added one by one like entries in a calendar.
+- **Headings are chapter openings.** Blackletter for titles, act cards and the endings of scenes.
+- **Speech is written in the margins.** Parchment bubbles with the speaker’s name, ink on vellum.
+- **Panels and cards are parchment and ink.** No modern interface: no bars, meters, icons or numbers on screen.
+- **The scenes are the pictures.** Between the pages you walk into the illumination itself: Arden, Spon Street, St Mary’s Hall, the hearth at Little Park Street.
+
+The test for anything new: would it look at home on a page of this book?
 
 ## Ground rules
 
@@ -177,10 +191,16 @@ There is no winning ending. Who lives is partly chance, as it was. Endings are j
 | # | Scene | When | Status |
 | --- | --- | --- | --- |
 | 1 | **The first ride.** Walter and Thomas ride from Bishop’s Bar through Keresley and Corley to John’s farm at Fillongley. Sheep, ox carts of wool, rain. Ends: *“Nobody in Arden has heard of anything else. Not yet.”* | Midsummer 1348 | Built |
-| — | **The Weeks of Rain** (interlude). The feasts appear one by one: the ride home; St Swithun, the hay spoiling; Lammas, small grey loaves blessed at St Michael’s; the Assumption, *“Far to the south-west, in Bristol, men begin to die”*; St Bartholomew, Roger’s message about the blue cloth. | Midsummer to 24 August 1348 | Built |
-| 2 | **The carrier.** It opens at home in Little Park Street, where the player first meets the household: Alice at her accounts, Edith by the hearth remembering the famine, Joan with the tallies, Thomas, Margery, Hugh in the shop. Maud asks to come to Spon Street to see her mother. On Spon Street, Roger le Deyster cannot dry the cloth; a carrier comes in on the Worcester road at **Spon Street Bar** with news of Bristol. What Walter hears depends on how close he stands, and standing close is recorded as hidden exposure. Ends with the choice of what to tell Alice. | St Bartholomew (24 August) 1348 | Built |
-| 3 | **The London road.** Riders come up from Daventry: it is in London. | November 1348 | Planned |
-| 4 | **Spon Street.** Unexplained deaths among the dyers; Maud’s family. Nobody is sure what it is. | Autumn 1348 | Planned |
+| — | **The Weeks of Rain** (interlude). The ride home; St Swithun, the hay spoiling; Lammas, small grey loaves blessed at St Michael’s; the Assumption, *“Far to the south-west, in Bristol, men begin to die”*; St Bartholomew, Roger’s message about the blue cloth. | Midsummer to 24 August 1348 | Built |
+| 2 | **The carrier.** At home in Little Park Street the player first meets the household; Maud asks to come to Spon Street. On Spon Street a carrier comes in at **Spon Street Bar** with news of Bristol. What Walter hears depends on how close he stands; standing close is recorded as hidden exposure. Ends with the choice of what to tell Alice. | St Bartholomew (24 August) 1348 | Built |
+| — | **The Turning of the Year** (interlude). Michaelmas, the blue cloth still wet; St Luke, Maud speaks of a fever in Spon Street (*“Every autumn has its fevers”*); All Saints, *“In London, the pestilence takes many lives every day”*; Martinmas, beasts salted, the gild gathers. | 29 September to 11 November 1348 | Built |
+| 3 | **The gild.** Walter and Alice, brother and sister of the gild, at its Martinmas gathering in St Mary’s Hall. Geoffrey le Spicer, back from London: it is in the city, new burial grounds outside the walls, the king’s daughter dead of it in Gascony. Two brothers argue about closing the bars (*“We have bars, not walls”*). The chaplain urges confession at Christmas. The master’s promise: masses, the gild pall, and no widow or child put out of doors. Alice’s words on the way out depend on what Walter told her in August. Home that evening, the household round the hearth; Walter decides whether to send the children to Fillongley now, or wait. | Martinmas (11 November) 1348 | Built |
+| 4 | **Christmas and the Lull.** The quiet winter: false hope, preparation, and (if the children went) a house without them. | December 1348 – February 1349 | Planned |
+| 5 | **The road to Lichfield.** Walter rides north on the Gough Map road for his Lichfield debt; news of priests dying, through the cathedral. | Early 1349 | Planned |
+
+Scene rule: introduce people in play before the story leans on them. Each change of time or place gets a bridge: an interlude, or a scene that starts where the last one left the household.
+
+The choices so far, carried forward: what Walter heard from the carrier; what he told Alice; what he heard at the gild; whether the children are at Fillongley or at home; and everyone’s hidden exposure.
 
 Scene rule: introduce people in play before the story leans on them. Each change of time or place gets a bridge: an interlude, or a scene that starts where the last one left the household.
 

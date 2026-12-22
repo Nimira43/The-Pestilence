@@ -114,3 +114,34 @@ export const WEEKS_OF_RAIN = {
     },
   ],
 }
+
+// Michaelmas to Martinmas, 1348.
+// Fact: rain on into the winter of 1348; the pestilence in London around All Saints, many dying
+// daily; Martinmas as the season for killing and salting beasts. Story: the rest. Maud's
+// "fever in Spon Street" is Story, set where Gooder's figures hint at the first deaths that autumn.
+export const MICHAELMAS_TO_MARTINMAS = {
+  heading: 'The Turning of the Year',
+  entries: [
+    {
+      feast: 'Michaelmas',
+      date: '29 September 1348',
+      text: 'Rents and debts fall due. Roger\u2019s blue cloth is still not dry.',
+    },
+    {
+      feast: 'St Luke',
+      date: '18 October',
+      text: 'Maud says there is a fever in Spon Street: old folk, and little ones. Every autumn has its fevers.',
+    },
+    {
+      feast: 'All Saints',
+      date: '1 November',
+      text: 'In London, the pestilence takes many lives every day.',
+      mark: true,
+    },
+    {
+      feast: 'Martinmas',
+      date: '11 November',
+      text: 'Beasts are killed and salted for the winter. The gild of St Mary gathers at its hall in Bayley Lane.',
+    },
+  ],
+}
