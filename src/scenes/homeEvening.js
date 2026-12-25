@@ -45,7 +45,7 @@ export function createHomeEveningScene({ household, onDone }) {
   const maud = sit(33.4, 13.4, 'maud-red', 'coif')
   const family = [edith, joan, thomas, margery, hugh, maud]
 
-  const speech = createSpeech({ household, listener: walter })
+  const speech = createSpeech({ household, listener: walter, carry: 2 }) // round one table or hearth
   const trail = []
   const cam = { x: 0, y: 0, viewW: VIEW_W, viewH: VIEW_H }
 

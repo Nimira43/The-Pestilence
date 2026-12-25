@@ -145,3 +145,38 @@ export const MICHAELMAS_TO_MARTINMAS = {
     },
   ],
 }
+
+// Martinmas to Christmas, 1348. The entries change with where the children are.
+// Reasoned: the quiet winter in Coventry (Gooder); the rain ending at Christmas (the chronicle's
+// "from Midsummer to Christmas"). Story: the rest.
+export function adventInterlude(household) {
+  const away = household.flags.children === 'fillongley'
+  return {
+    heading: 'Advent',
+    entries: [
+      {
+        feast: 'Advent Sunday',
+        date: '30 November 1348',
+        text: away
+          ? 'The children are at Fillongley. Margery\u2019s stool stands empty by the hearth.'
+          : 'The children stay at home. Alice watches the road.',
+      },
+      {
+        feast: 'St Nicholas',
+        date: '6 December',
+        text: 'No word of the pestilence nearer than London. No new graves at St Michael\u2019s.',
+      },
+      {
+        feast: 'St Thomas',
+        date: '21 December',
+        text: 'The shortest day. Edith says it has passed Coventry by.',
+      },
+      {
+        feast: 'Christmas Eve',
+        date: '24 December',
+        text: 'The rain that began at Midsummer stops at last. In the night, it freezes.',
+        mark: true,
+      },
+    ],
+  }
+}

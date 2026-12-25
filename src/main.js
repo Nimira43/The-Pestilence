@@ -6,9 +6,12 @@
 //                                then Spon Street
 //          The Turning of the Year  interlude, Michaelmas to Martinmas
 // Scene 3  The gild              Martinmas 1348: St Mary's Hall, then home that evening
+//          Advent                interlude, Advent Sunday to Christmas Eve
+// Scene 4  Christmas             Christmas Day 1348: Mass at St Michael's, then dinner at home
 //
-// URL options: ?seed=1234 for a different map; ?scene=2 or ?scene=3 to start at that scene's
-// interlude; ?scene=home, spon, gild or evening to jump straight in; ?speed=4 to run time
+// URL options: ?seed=1234 for a different map; ?scene=2, 3 or 4 to start at that scene's
+// interlude; ?scene=home, spon, gild, evening, mass or dinner to jump straight in;
+// ?children=away to start as if the children were sent to Fillongley; ?speed=4 to run time
 // faster when testing.
 
 import { loadFonts } from './core/fonts.js'
@@ -21,7 +24,10 @@ import {
   createInterlude,
   WEEKS_OF_RAIN,
   MICHAELMAS_TO_MARTINMAS,
+  adventInterlude,
 } from './scenes/interlude.js'
+import { createChristmasMassScene } from './scenes/christmasMass.js'
+import { createChristmasDinnerScene } from './scenes/christmasDinner.js'
 import { createGildScene } from './scenes/gild.js'
 import { createHomeEveningScene } from './scenes/homeEvening.js'
 import { createHomeScene } from './scenes/home.js'
@@ -46,12 +52,16 @@ const toTitle = () => set(createTitleScene({ onStart: () => begin(firstScene) })
 function begin(n) {
   household = createHousehold()
   window.__household = household
+  if (params.get('children') === 'away') household.flags.children = 'fillongley'
   if (n === '2') toWeeksOfRain()
   else if (n === 'home') toHome()
   else if (n === 'spon') toSpon()
   else if (n === '3') toTurningOfYear()
   else if (n === 'gild') toGild()
   else if (n === 'evening') toEvening()
+  else if (n === '4') toAdvent()
+  else if (n === 'mass') toMass()
+  else if (n === 'dinner') toDinner()
   else toFirstRide(seed)
 }
 
@@ -86,7 +96,19 @@ function toGild() {
 }
 
 function toEvening() {
-  set(createHomeEveningScene({ household, onDone: toTitle }))
+  set(createHomeEveningScene({ household, onDone: toAdvent }))
+}
+
+function toAdvent() {
+  set(createInterlude({ ...adventInterlude(household), onDone: toMass }))
+}
+
+function toMass() {
+  set(createChristmasMassScene({ household, onDone: toDinner }))
+}
+
+function toDinner() {
+  set(createChristmasDinnerScene({ household, onDone: toTitle }))
 }
 
 async function boot() {

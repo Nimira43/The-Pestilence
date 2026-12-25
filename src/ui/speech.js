@@ -48,7 +48,8 @@ function hash(n) {
   return x - Math.floor(x)
 }
 
-export function createSpeech({ household, listener }) {
+// `carry` scales every voice: 1 out in the street, more round a table or a hearth.
+export function createSpeech({ household, listener, carry = 1 }) {
   const queue = [] // conversations waiting: { lines, onDone }
   let convo = null // the one playing
   let i = 0 // current line
@@ -101,7 +102,7 @@ export function createSpeech({ household, listener }) {
       const line = convo.lines[i]
       const d = Math.hypot(line.who.x - listener.x, line.who.y - listener.y)
       const q =
-        line.who === listener ? 1 : line.who.hidden ? 0 : hearingQuality(d, line.loud ?? 1)
+        line.who === listener ? 1 : line.who.hidden ? 0 : hearingQuality(d, (line.loud ?? 1) * carry)
       best = Math.max(best, q)
       t += dt
       if (t < lineHold(line)) return
@@ -130,7 +131,7 @@ export function createSpeech({ household, listener }) {
       const who = line.who
       if (who.hidden) return
       const d = Math.hypot(who.x - listener.x, who.y - listener.y)
-      const q = who === listener ? 1 : hearingQuality(d, line.loud ?? 1)
+      const q = who === listener ? 1 : hearingQuality(d, (line.loud ?? 1) * carry)
       const sx = who.x - cam.x
       const sy = who.y - cam.y
       const onScreen = sx > 0 && sy > 0 && sx < VIEW_W && sy < VIEW_H

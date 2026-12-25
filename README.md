@@ -16,6 +16,13 @@
    the bars, the chaplain, the master's promise to widows and children. Alice's words on the way
    out depend on what Walter told her in August. Home that evening, the household round the
    hearth, and the first real decision: send the children to Fillongley now, or wait.
+   - *Advent* — an interlude: Advent Sunday to Christmas Eve (its words change with where the
+     children are). On Christmas Eve the rain that began at Midsummer stops, and it freezes.
+4. **Christmas** (Christmas Day 1348). Frost. The parish stands in the nave of the old St
+   Michael's before Mass, and the talk is hopeful. Mass: the Gloria, the words of consecration,
+   the sacring bell, the whole church kneeling. Then Christmas dinner at Little Park Street under
+   holly and ivy, with empty places if the children are away, and the false hope: fetch them
+   home or leave them; send them away or keep them.
 
 ## Run
 
@@ -27,8 +34,9 @@ npm run dev
 Arrow keys or WASD to move. URL options:
 
 - `?seed=1234` a different map
-- `?scene=2` or `?scene=3` start at that scene's interlude; `?scene=home`, `spon`, `gild` or
-  `evening` to jump straight in
+- `?scene=2`, `3` or `4` start at that scene's interlude; `?scene=home`, `spon`, `gild`,
+  `evening`, `mass` or `dinner` to jump straight in
+- `?children=away` start as if the children had been sent to Fillongley
 - `?speed=3` run time faster (for testing)
 
 In the browser console, `__household` shows the household's state, including the hidden
@@ -45,9 +53,11 @@ exposure figures, and `__scene` the current scene.
   following), sheep, carts
 - `src/world/home.js` Walter's house in Little Park Street (map and drawing)
 - `src/world/gildhall.js` St Mary's Hall, Bayley Lane (map and drawing)
+- `src/world/church.js` St Michael's church as it stood in 1348 (map and drawing)
 - `src/scenes/` title screen, the first ride (`journey.js`), the interlude (`interlude.js`),
   the house (`home.js`), Spon Street (`sponStreet.js`), the gild (`gild.js`), the evening
-  at home (`homeEvening.js`)
+  at home (`homeEvening.js`), Christmas Mass (`christmasMass.js`), Christmas dinner
+  (`christmasDinner.js`)
 - `src/ui/hud.js` shared date-and-place panel, vignette, fades, end cards, murmurs
 - `src/ui/` parchment panels and wrapped text; `speech.js` (hearing by distance);
   `choice.js` (choice cards)
@@ -57,6 +67,9 @@ exposure figures, and `__scene` the current scene.
 Conversations are queued and play one line at a time, so voices never overlap. Each line
 appears in a parchment bubble beside the speaker, with their name, kept on screen and clear of
 the HUD. Space or Enter moves on to the next line.
+
+Round a table or a hearth (`carry: 2`) voices reach twice as far, so the family hears each
+other in full.
 
 Within 70 px every word is heard; from 70 to 190 px words drop out, short ones first, and become
 "…"; beyond that you see only that someone is talking. A line can carry a key (such as

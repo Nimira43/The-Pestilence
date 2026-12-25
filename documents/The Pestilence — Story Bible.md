@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-22 December 2026
+25 December 2026
 
 The characters, story, tone and rules for the game. The historical world it stands on is in *The Pestilence — The Merchant's World, 1348–1362*.
 
@@ -193,10 +193,12 @@ There is no winning ending. Who lives is partly chance, as it was. Endings are j
 | 1 | **The first ride.** Walter and Thomas ride from Bishop’s Bar through Keresley and Corley to John’s farm at Fillongley. Sheep, ox carts of wool, rain. Ends: *“Nobody in Arden has heard of anything else. Not yet.”* | Midsummer 1348 | Built |
 | — | **The Weeks of Rain** (interlude). The ride home; St Swithun, the hay spoiling; Lammas, small grey loaves blessed at St Michael’s; the Assumption, *“Far to the south-west, in Bristol, men begin to die”*; St Bartholomew, Roger’s message about the blue cloth. | Midsummer to 24 August 1348 | Built |
 | 2 | **The carrier.** At home in Little Park Street the player first meets the household; Maud asks to come to Spon Street. On Spon Street a carrier comes in at **Spon Street Bar** with news of Bristol. What Walter hears depends on how close he stands; standing close is recorded as hidden exposure. Ends with the choice of what to tell Alice. | St Bartholomew (24 August) 1348 | Built |
-| — | **The Turning of the Year** (interlude). Michaelmas, the blue cloth still wet; St Luke, Maud speaks of a fever in Spon Street (*“Every autumn has its fevers”*); All Saints, *“In London, the pestilence takes many lives every day”*; Martinmas, beasts salted, the gild gathers. | 29 September to 11 November 1348 | Built |
-| 3 | **The gild.** Walter and Alice, brother and sister of the gild, at its Martinmas gathering in St Mary’s Hall. Geoffrey le Spicer, back from London: it is in the city, new burial grounds outside the walls, the king’s daughter dead of it in Gascony. Two brothers argue about closing the bars (*“We have bars, not walls”*). The chaplain urges confession at Christmas. The master’s promise: masses, the gild pall, and no widow or child put out of doors. Alice’s words on the way out depend on what Walter told her in August. Home that evening, the household round the hearth; Walter decides whether to send the children to Fillongley now, or wait. | Martinmas (11 November) 1348 | Built |
-| 4 | **Christmas and the Lull.** The quiet winter: false hope, preparation, and (if the children went) a house without them. | December 1348 – February 1349 | Planned |
+| — | **The Turning of the Year** (interlude). Michaelmas, the blue cloth still wet; St Luke, Maud speaks of a fever in Spon Street; All Saints, *“In London, the pestilence takes many lives every day”*; Martinmas, beasts salted, the gild gathers. | 29 September to 11 November 1348 | Built |
+| 3 | **The gild.** Walter and Alice at the gild’s Martinmas gathering in St Mary’s Hall: Geoffrey le Spicer back from London, the argument about the bars, the chaplain, the master’s promise to widows and children. Alice’s words on the way out depend on what Walter told her in August. Home that evening, the household round the hearth: send the children to Fillongley now, or wait. | Martinmas (11 November) 1348 | Built |
+| — | **Advent** (interlude). Advent Sunday, an empty stool by the hearth or Alice watching the road (depending on where the children are); St Nicholas, no word nearer than London and no new graves; St Thomas, Edith says it has passed Coventry by; Christmas Eve, *“The rain that began at Midsummer stops at last. In the night, it freezes.”* | 30 November to 24 December 1348 | Built |
+| 4 | **Christmas.** Frost. The parish stands in the nave of the old 13th-century St Michael’s (south porch on Bayley Lane), merchants at the front by the rood screen, the old on the stone benches. The talk before Mass is hopeful: the frost will dry Roger’s cloth; *“Perhaps God’s anger stops at the Thames”*; *“We never closed the bars, and here we all stand.”* Mass: the Gloria, *Hoc est enim corpus meum*, the sacring bell, the whole church kneeling, *Ite, missa est*. Then Christmas dinner under holly and ivy, places laid for absent children, and the false hope: fetch them home for Twelfth Night or leave them at Fillongley; or, if they are home, send them after Twelfth Night or keep them. | Christmas Day 1348 | Built |
 | 5 | **The road to Lichfield.** Walter rides north on the Gough Map road for his Lichfield debt; news of priests dying, through the cathedral. | Early 1349 | Planned |
+| 6 | **The Great Death begins.** The pestilence breaks out in Coventry. | March 1349 | Planned |
 
 Scene rule: introduce people in play before the story leans on them. Each change of time or place gets a bridge: an interlude, or a scene that starts where the last one left the household.
 

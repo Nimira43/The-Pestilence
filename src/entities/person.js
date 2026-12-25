@@ -66,6 +66,7 @@ export function drawPerson(ctx, p, cam) {
   const sway = p.moving ? Math.sin(p.stride * 0.5) * 0.9 : 0
   ctx.save()
   ctx.translate(x, y)
+  if (p.kneel) ctx.scale(0.8, 0.8) // kneeling: lower, smaller from above
   ctx.rotate(p.angle)
   // shadow
   ctx.fillStyle = withAlpha('#000000', 0.35)
