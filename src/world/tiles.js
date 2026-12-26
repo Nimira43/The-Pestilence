@@ -21,6 +21,7 @@ export const T = {
   DOOR: 17, // a doorway
   HEARTH: 18, // the open hearth in the middle of the hall: solid
   FURN: 19, // furniture: table, bench, bed, chest, counter: solid
+  HEATH: 20, // open heath and common: walkable
 }
 
 const SOLID = new Set([

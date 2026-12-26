@@ -23,6 +23,16 @@
    the sacring bell, the whole church kneeling. Then Christmas dinner at Little Park Street under
    holly and ivy, with empty places if the children are away, and the false hope: fetch them
    home or leave them; send them away or keep them.
+   - *Candlemas* — an interlude: Twelfth Night to the Eve of Candlemas. The frost holds; Walter
+     goes over his tallies; Alice asks for Fillongley again.
+5. **The Lichfield road** (the Eve of Candlemas and Candlemas, 1349). A playable ride north with
+   Hugh in hard frost: past John's farm at Fillongley, over the ford of the Cole at Coleshill,
+   across the Tame and the heath, the day darkening as you go, until the three spires of
+   Lichfield stand up out of the dusk. Next morning, Candlemas in the cathedral: up Dam Street
+   over Minster Pool, through the close, into the dim nave. A clerk from Wells is telling a vicar
+   what the Bishop of Bath and Wells has written (how much Walter hears depends on how close he
+   stands). The candles are blessed and lit one from another, back to the door. At the west
+   front Henry Bonde makes his offer: twelve marks in silver now, or twenty at Michaelmas.
 
 ## Run
 
@@ -34,8 +44,8 @@ npm run dev
 Arrow keys or WASD to move. URL options:
 
 - `?seed=1234` a different map
-- `?scene=2`, `3` or `4` start at that scene's interlude; `?scene=home`, `spon`, `gild`,
-  `evening`, `mass` or `dinner` to jump straight in
+- `?scene=2`, `3`, `4` or `5` start at that scene's interlude; `?scene=home`, `spon`, `gild`,
+  `evening`, `mass`, `dinner`, `north` or `lichfield` to jump straight in
 - `?children=away` start as if the children had been sent to Fillongley
 - `?speed=3` run time faster (for testing)
 
@@ -54,10 +64,17 @@ exposure figures, and `__scene` the current scene.
 - `src/world/home.js` Walter's house in Little Park Street (map and drawing)
 - `src/world/gildhall.js` St Mary's Hall, Bayley Lane (map and drawing)
 - `src/world/church.js` St Michael's church as it stood in 1348 (map and drawing)
+- `src/world/northGen.js` the Lichfield road: Fillongley, the Cole, Coleshill, the Tame, the
+  heath; drawn by the Arden renderer in its winter dress (`{ winter: true }`)
+- `src/world/cathedral.js` Lichfield Cathedral from above, and spires (eight lit faces, a long
+  shadow)
+- `src/world/lichfield.js` the market, Dam Street, Minster Pool, the close and the cathedral
+  with its roof lifted off (map and drawing)
 - `src/scenes/` title screen, the first ride (`journey.js`), the interlude (`interlude.js`),
   the house (`home.js`), Spon Street (`sponStreet.js`), the gild (`gild.js`), the evening
   at home (`homeEvening.js`), Christmas Mass (`christmasMass.js`), Christmas dinner
-  (`christmasDinner.js`)
+  (`christmasDinner.js`), the ride north (`northRoad.js`), Candlemas at Lichfield
+  (`lichfield.js`)
 - `src/ui/hud.js` shared date-and-place panel, vignette, fades, end cards, murmurs
 - `src/ui/` parchment panels and wrapped text; `speech.js` (hearing by distance);
   `choice.js` (choice cards)

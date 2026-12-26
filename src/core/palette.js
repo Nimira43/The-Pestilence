@@ -65,6 +65,19 @@ const colours = {
   'edith-grey': '#56524c',
   'joan-blue': '#5a6e8a',
   'hugh-brown': '#6a5030',
+  // winter, and Lichfield's red sandstone
+  'frost-field': '#5f6a5c',
+  'frost-field-2': '#667160',
+  'frost-white': '#e8eef0',
+  ice: '#b9c7cc',
+  heath: '#5a4c46',
+  'heath-2': '#655349',
+  gorse: '#3a3a26',
+  'bare-branch': '#3e342a',
+  sandstone: '#94503f',
+  'sandstone-dark': '#5f3127',
+  lead: '#6c727a',
+  cob: '#4e4034',
 }
 
 export const palette = {

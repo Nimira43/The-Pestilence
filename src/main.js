@@ -8,9 +8,13 @@
 // Scene 3  The gild              Martinmas 1348: St Mary's Hall, then home that evening
 //          Advent                interlude, Advent Sunday to Christmas Eve
 // Scene 4  Christmas             Christmas Day 1348: Mass at St Michael's, then dinner at home
+//          Candlemas             interlude, Twelfth Night to the Eve of Candlemas
+// Scene 5  The Lichfield road    the Eve of Candlemas 1349: the ride north, then Candlemas
+//                                at Lichfield Cathedral and Henry Bonde's offer
 //
-// URL options: ?seed=1234 for a different map; ?scene=2, 3 or 4 to start at that scene's
-// interlude; ?scene=home, spon, gild, evening, mass or dinner to jump straight in;
+// URL options: ?seed=1234 for a different map; ?scene=2, 3, 4 or 5 to start at that scene's
+// interlude; ?scene=home, spon, gild, evening, mass, dinner, north or lichfield to jump
+// straight in;
 // ?children=away to start as if the children were sent to Fillongley; ?speed=4 to run time
 // faster when testing.
 
@@ -25,7 +29,10 @@ import {
   WEEKS_OF_RAIN,
   MICHAELMAS_TO_MARTINMAS,
   adventInterlude,
+  candlemasInterlude,
 } from './scenes/interlude.js'
+import { createNorthRoadScene } from './scenes/northRoad.js'
+import { createLichfieldScene } from './scenes/lichfield.js'
 import { createChristmasMassScene } from './scenes/christmasMass.js'
 import { createChristmasDinnerScene } from './scenes/christmasDinner.js'
 import { createGildScene } from './scenes/gild.js'
@@ -62,6 +69,9 @@ function begin(n) {
   else if (n === '4') toAdvent()
   else if (n === 'mass') toMass()
   else if (n === 'dinner') toDinner()
+  else if (n === '5') toCandlemas()
+  else if (n === 'north') toNorth()
+  else if (n === 'lichfield') toLichfield()
   else toFirstRide(seed)
 }
 
@@ -108,7 +118,19 @@ function toMass() {
 }
 
 function toDinner() {
-  set(createChristmasDinnerScene({ household, onDone: toTitle }))
+  set(createChristmasDinnerScene({ household, onDone: toCandlemas }))
+}
+
+function toCandlemas() {
+  set(createInterlude({ ...candlemasInterlude(household), onDone: toNorth }))
+}
+
+function toNorth() {
+  set(createNorthRoadScene({ household, onDone: toLichfield }))
+}
+
+function toLichfield() {
+  set(createLichfieldScene({ household, onDone: toTitle }))
 }
 
 async function boot() {

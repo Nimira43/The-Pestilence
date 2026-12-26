@@ -10,7 +10,7 @@ import { wrap } from '../ui/text.js'
 
 const STEP = 1.6 // seconds between entries
 
-export function createInterlude({ heading, entries, onDone }) {
+export function createInterlude({ heading, entries, onDone, rain: raining = true }) {
   let t = 0
   const rain = createRain(200)
   const shown = () => Math.min(entries.length, Math.floor(t / STEP) + 1)
@@ -31,7 +31,7 @@ export function createInterlude({ heading, entries, onDone }) {
       const dim = palette.get('parchment-dark')
       ctx.fillStyle = '#0e0c0a'
       ctx.fillRect(0, 0, VIEW_W, VIEW_H)
-      rain.draw(ctx, 0.14)
+      if (raining) rain.draw(ctx, 0.14)
 
       ctx.textAlign = 'center'
       ctx.fillStyle = parchment
@@ -175,6 +175,50 @@ export function adventInterlude(household) {
         feast: 'Christmas Eve',
         date: '24 December',
         text: 'The rain that began at Midsummer stops at last. In the night, it freezes.',
+        mark: true,
+      },
+    ],
+  }
+}
+
+// Twelfth Night to Candlemas, 1349. The first entry follows the Christmas choice.
+// Reasoned: the frost holding through January; the debt as a tally of the Whitsun fleeces.
+// Story: the rest. Alice "wants to go to Fillongley now" (Story Bible, Act 2).
+export function candlemasInterlude(household) {
+  const choice = household.flags.christmasChoice
+  const away = household.flags.children === 'fillongley'
+  const twelfth = {
+    send: 'Hugh drives the children out to Fillongley over the frozen ruts. The house is quiet again.',
+    keep: 'The children sing at the Twelfth Night fire. Nobody speaks of London.',
+    fetch: 'The children are home. Edith says Thomas has grown an inch since Michaelmas.',
+    leave: 'Alice clears the children\u2019s places from the table at last.',
+  }[choice] ?? (away ? 'The children are at Fillongley.' : 'The children sing at the Twelfth Night fire.')
+  return {
+    heading: 'Candlemas',
+    rain: false, // the frost holds
+    entries: [
+      { feast: 'Twelfth Night', date: '5 January 1349', text: twelfth },
+      {
+        feast: 'St Hilary',
+        date: '13 January',
+        text: 'The frost holds. The mill-race on the Sherbourne freezes, and the carts bring firewood in at every bar.',
+      },
+      {
+        feast: 'St Vincent',
+        date: '22 January',
+        text: 'Walter goes over his tallies. Henry Bonde of Lichfield owes him twenty marks for the Whitsun fleeces, due at Michaelmas.',
+      },
+      {
+        feast: 'The Conversion of St Paul',
+        date: '25 January',
+        text: away
+          ? 'Alice asks to go to Fillongley herself, to be with the children. Walter says: when I am back from Lichfield.'
+          : 'Alice asks again: all of them to Fillongley, now, while the roads are hard. Walter says: when I am back from Lichfield.',
+      },
+      {
+        feast: 'The Eve of Candlemas',
+        date: '1 February',
+        text: 'Walter and Hugh ride north before first light.',
         mark: true,
       },
     ],

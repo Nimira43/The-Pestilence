@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-25 December 2026
+26 December 2026
 
 The characters, story, tone and rules for the game. The historical world it stands on is in *The Pestilence — The Merchant's World, 1348–1362*.
 
@@ -74,7 +74,7 @@ The private people Gooder found (Agnes Bower, the Skarnings, the orphan Joan de 
 - **Roger the baker and his wife Isabel,** Gosford Street. In May 1349 they give their bakehouse to the gild but keep the room they sleep in (after the Skarnings).
 - **Widow Agnes atte Well,** Little Park Street. Gives her house to the gild of St John and keeps only room for her bed (after Agnes Bower).
 - **A Bristol carter** who arrives in August 1348 with news, and is turned away at Bishop's Bar, or not.
-- **Walter's debtor,** a Lichfield wool-buyer who owes him for Whitsun fleeces, payable at Michaelmas 1349.
+- **Henry Bonde, Walter's debtor,** a Lichfield wool-buyer who owes him twenty marks for Whitsun fleeces, payable at Michaelmas 1349. He sells on through Boston to the Flemings, and is short of coin.
 - **Alice's brother John** at Fillongley, who may not want a merchant's household arriving from a town where people are dying.
 
 ## Story structure
@@ -197,12 +197,13 @@ There is no winning ending. Who lives is partly chance, as it was. Endings are j
 | 3 | **The gild.** Walter and Alice at the gild’s Martinmas gathering in St Mary’s Hall: Geoffrey le Spicer back from London, the argument about the bars, the chaplain, the master’s promise to widows and children. Alice’s words on the way out depend on what Walter told her in August. Home that evening, the household round the hearth: send the children to Fillongley now, or wait. | Martinmas (11 November) 1348 | Built |
 | — | **Advent** (interlude). Advent Sunday, an empty stool by the hearth or Alice watching the road (depending on where the children are); St Nicholas, no word nearer than London and no new graves; St Thomas, Edith says it has passed Coventry by; Christmas Eve, *“The rain that began at Midsummer stops at last. In the night, it freezes.”* | 30 November to 24 December 1348 | Built |
 | 4 | **Christmas.** Frost. The parish stands in the nave of the old 13th-century St Michael’s (south porch on Bayley Lane), merchants at the front by the rood screen, the old on the stone benches. The talk before Mass is hopeful: the frost will dry Roger’s cloth; *“Perhaps God’s anger stops at the Thames”*; *“We never closed the bars, and here we all stand.”* Mass: the Gloria, *Hoc est enim corpus meum*, the sacring bell, the whole church kneeling, *Ite, missa est*. Then Christmas dinner under holly and ivy, places laid for absent children, and the false hope: fetch them home for Twelfth Night or leave them at Fillongley; or, if they are home, send them after Twelfth Night or keep them. | Christmas Day 1348 | Built |
-| 5 | **The road to Lichfield.** Walter rides north on the Gough Map road for his Lichfield debt; news of priests dying, through the cathedral. | Early 1349 | Planned |
+| — | **Candlemas** (interlude). Twelfth Night (follows the Christmas choice); St Hilary, the frost holds and the Sherbourne mill-race freezes; St Vincent, Walter goes over his tallies: Henry Bonde of Lichfield owes twenty marks for the Whitsun fleeces, due at Michaelmas; the Conversion of St Paul, Alice asks for Fillongley again and Walter says *when I am back from Lichfield*; the Eve of Candlemas, Walter and Hugh ride north before first light. | 5 January to 1 February 1349 | Built |
+| 5 | **The Lichfield road.** A playable ride north with Hugh in hard frost on the Gough Map road: past John’s farm at Fillongley (no stopping), the ford of the Cole at Coleshill, the Tame, the heath; the day darkens as they ride until the cathedral’s three spires stand up out of the dusk. A night at an inn, three to a bed (hidden exposure). Candlemas at Lichfield: up Dam Street over Minster Pool, through the close gate, into the dim nave. A clerk from Wells tells a vicar of the cathedral what the Bishop of Bath and Wells has written: priests cannot be had for love or money; the dying may confess to a layman, *“or, if no man is there, even to a woman”* (what Walter hears depends on how close he stands; standing close is recorded as exposure). The candles are blessed to *Lumen ad revelationem gentium* and lit one from another, back to the door. At the west front Henry Bonde, the wool-buyer, offers twelve marks in silver now, the debt settled, or the full twenty at Michaelmas as written. | Eve of Candlemas and Candlemas (1–2 February) 1349 | Built |
 | 6 | **The Great Death begins.** The pestilence breaks out in Coventry. | March 1349 | Planned |
 
 Scene rule: introduce people in play before the story leans on them. Each change of time or place gets a bridge: an interlude, or a scene that starts where the last one left the household.
 
-The choices so far, carried forward: what Walter heard from the carrier; what he told Alice; what he heard at the gild; whether the children are at Fillongley or at home; and everyone’s hidden exposure.
+The choices so far, carried forward: what Walter heard from the carrier; what he told Alice; what he heard at the gild; whether the children are at Fillongley or at home; what he heard from the clerk from Wells; whether he took twelve marks at Candlemas or waits for twenty at Michaelmas; and everyone’s hidden exposure.
 
 Scene rule: introduce people in play before the story leans on them. Each change of time or place gets a bridge: an interlude, or a scene that starts where the last one left the household.
 

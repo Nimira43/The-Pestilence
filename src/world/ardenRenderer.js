@@ -1,19 +1,43 @@
 // Draws Arden: a static layer pre-rendered once, plus rain and window light on top.
-// Adapted from the Unfriþ country renderer.
+// Adapted from the Unfriþ country renderer. With { winter: true } the same land is drawn
+// in hard frost: pale fields, bare hedges and trees, ice on the puddles and the river edges.
 
 import { TILE } from '../core/display.js'
 import { palette, withAlpha } from '../core/palette.js'
 import { createRandom } from '../core/random.js'
 import { T, isRoadish } from './tiles.js'
+import { drawCathedral } from './cathedral.js'
 
-export function createArdenRenderer(level) {
+// winter colours in place of summer ones
+const WINTER = {
+  'arden-field': '#5f6a5c',
+  'arden-field-2': '#667160',
+  'arden-furrow': '#4d574a',
+  'arden-hedge': '#2c3324',
+  'arden-hedge-leaf': '#3f4832',
+  'arden-mud': '#4a3e33',
+  'arden-track': '#6b5a4a',
+  'arden-puddle': '#b9c7cc',
+  'arden-water': '#25384a',
+  'arden-water-line': '#8fa6b0',
+  'wood-950': '#3e372d',
+  'wood-800': '#4d4538',
+  'wood-600': '#4a3d2e',
+  'wood-moss': '#7d8a86',
+}
+
+export function createArdenRenderer(level, { winter = false } = {}) {
   const { map } = level
   const layer = document.createElement('canvas')
   layer.width = map.pxW
   layer.height = map.pxH
   const g = layer.getContext('2d')
   const rng = createRandom(level.seed ^ 0xa7de)
-  const C = (name) => palette.get(name)
+  const C = (name) => (winter && WINTER[name]) || palette.get(name)
+  const frost = (x, y, n, a = 0.45) => {
+    g.fillStyle = withAlpha('#e8eef0', a)
+    for (let k = 0; k < n; k++) g.fillRect(x + rng.int(0, 15), y + rng.int(0, 15), 1, 1)
+  }
 
   // ---------- Ground ----------
   for (let ty = 0; ty < map.h; ty++) {
@@ -36,14 +60,36 @@ export function createArdenRenderer(level) {
           for (let k = 0; k < 3; k++)
             g.fillRect(x + rng.int(0, 14), y + rng.int(0, 14), 1, 2)
           g.globalAlpha = 1
+          if (winter) frost(x, y, 7)
+          break
+        case T.HEATH:
+          // open heath and common: heather, dead bracken, gorse in clumps
+          g.fillStyle = (tx * 7 + ty * 13) % 5 ? C('heath') : C('heath-2')
+          g.fillRect(x, y, TILE, TILE)
+          g.fillStyle = withAlpha('#2a1e1a', 0.4)
+          for (let k = 0; k < 4; k++)
+            g.fillRect(x + rng.int(0, 13), y + rng.int(0, 13), 3, 2)
+          if (rng.chance(0.06)) {
+            g.fillStyle = C('gorse')
+            g.beginPath()
+            g.arc(x + 8, y + 8, rng.int(4, 7), 0, Math.PI * 2)
+            g.fill()
+          }
+          if (winter) frost(x, y, 6, 0.35)
           break
         case T.FOREST:
         case T.TREE:
+          if (t === T.TREE && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([ox, oy]) => map.get(tx + ox, ty + oy) === T.HEATH)) {
+            g.fillStyle = C('heath') // a lone birch out on the heath
+            g.fillRect(x, y, TILE, TILE)
+            break
+          }
           g.fillStyle = C('wood-950')
           g.fillRect(x, y, TILE, TILE)
           g.fillStyle = C('wood-800')
           for (let k = 0; k < 3; k++)
             g.fillRect(x + rng.int(0, 13), y + rng.int(0, 13), 3, 2)
+          if (winter) frost(x, y, 3, 0.3)
           break
         case T.TRACK:
         case T.BAR: {
@@ -78,6 +124,7 @@ export function createArdenRenderer(level) {
             g.fill()
             g.globalAlpha = 1
           }
+          if (winter) frost(x, y, 3, 0.25)
           break
         }
         case T.BRIDGE:
@@ -98,6 +145,12 @@ export function createArdenRenderer(level) {
           g.globalAlpha = 0.45
           g.fillRect(x + rng.int(0, 8), y + rng.int(2, 13), 6, 1)
           g.globalAlpha = 1
+          if (winter) {
+            // ice creeping out from the banks
+            g.fillStyle = withAlpha('#c8d6dc', 0.75)
+            if (map.get(tx - 1, ty) !== T.WATER) g.fillRect(x, y, 5, TILE)
+            if (map.get(tx + 1, ty) !== T.WATER) g.fillRect(x + TILE - 5, y, 5, TILE)
+          }
           break
         case T.FORD:
           g.fillStyle = C('arden-water')
@@ -125,6 +178,7 @@ export function createArdenRenderer(level) {
           g.fillStyle = C('arden-hedge-leaf')
           for (let k = 0; k < 6; k++)
             g.fillRect(x + rng.int(0, 13), y + rng.int(0, 13), 3, 3)
+          if (winter) frost(x, y, 5, 0.4)
           break
         default:
           break
@@ -138,6 +192,10 @@ export function createArdenRenderer(level) {
     const y = b.y * TILE
     const w = b.w * TILE
     const h = b.h * TILE
+    if (b.kind === 'cathedral') {
+      drawCathedral(g, b, { frost: winter })
+      continue
+    }
     g.fillStyle = C('soot')
     g.globalAlpha = 0.6
     g.fillRect(x + 4, y + 4, w, h) // shadow
@@ -174,6 +232,10 @@ export function createArdenRenderer(level) {
       g.fillRect(xx, y + 2, 1, h / 2 - 4)
       g.fillRect(xx + 1, y + h / 2 + 2, 1, h / 2 - 4)
     }
+    if (winter) {
+      g.fillStyle = withAlpha('#e8eef0', 0.3) // frost on the thatch
+      g.fillRect(x, y, w, h / 2)
+    }
     // a smoke hole: no chimneys in 1348 cottages
     if (b.kind !== 'barn') {
       g.fillStyle = C('soot')
@@ -188,7 +250,7 @@ export function createArdenRenderer(level) {
   }
 
   // the farm door at Fillongley: the way in
-  {
+  if (level.exitDoor !== false) {
     const e = level.exit
     g.fillStyle = C('timber')
     g.fillRect(e.tx * TILE + TILE - 5, e.ty * TILE, 5, e.h * TILE)
@@ -224,6 +286,10 @@ export function createArdenRenderer(level) {
       const cx = tx * TILE + 8 + rng.int(-2, 2)
       const cy = ty * TILE + 8 + rng.int(-2, 2)
       const r = (inHedge ? 13 : 9) + rng.int(0, 4) // hedgerow oaks spread wide
+      if (winter) {
+        drawBareTree(g, cx, cy, r, rng)
+        continue
+      }
       g.fillStyle = withAlpha('#000000', 0.35)
       g.beginPath()
       g.arc(cx + 3, cy + 3, r, 0, Math.PI * 2)
@@ -307,4 +373,44 @@ export function createArdenRenderer(level) {
       ctx.restore()
     },
   }
+}
+
+// A tree in winter, seen from above: a dark trunk, limbs reaching out, a haze of twigs.
+function drawBareTree(g, cx, cy, r, rng) {
+  g.fillStyle = withAlpha('#000000', 0.18)
+  g.beginPath()
+  g.arc(cx + 3, cy + 3, r * 0.8, 0, Math.PI * 2)
+  g.fill()
+  g.fillStyle = withAlpha('#8a7c68', 0.32) // the haze of twigs
+  g.beginPath()
+  g.arc(cx, cy, r, 0, Math.PI * 2)
+  g.fill()
+  g.strokeStyle = '#241d16'
+  const limbs = 5 + rng.int(0, 3)
+  for (let k = 0; k < limbs; k++) {
+    const a = (k / limbs) * Math.PI * 2 + rng.next() * 0.6
+    const len = r * (0.7 + rng.next() * 0.3)
+    g.lineWidth = 2
+    g.beginPath()
+    g.moveTo(cx, cy)
+    const mx = cx + Math.cos(a) * len * 0.55
+    const my = cy + Math.sin(a) * len * 0.55
+    g.lineTo(mx, my)
+    g.stroke()
+    g.lineWidth = 1
+    for (const da of [-0.5, 0.45]) {
+      g.beginPath()
+      g.moveTo(mx, my)
+      g.lineTo(mx + Math.cos(a + da) * len * 0.5, my + Math.sin(a + da) * len * 0.5)
+      g.stroke()
+    }
+  }
+  g.fillStyle = '#2e261e'
+  g.beginPath()
+  g.arc(cx, cy, 2.5, 0, Math.PI * 2)
+  g.fill()
+  g.fillStyle = withAlpha('#e8eef0', 0.25) // rime on the upper limbs
+  g.beginPath()
+  g.arc(cx - r * 0.3, cy - r * 0.3, r * 0.35, 0, Math.PI * 2)
+  g.fill()
 }

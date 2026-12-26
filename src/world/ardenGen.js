@@ -362,7 +362,7 @@ export function generateArden(seed) {
 
 // ---------- Helpers ----------
 
-function valueNoise(rng, w, h, cell) {
+export function valueNoise(rng, w, h, cell) {
   const gw = Math.ceil(w / cell) + 2
   const gh = Math.ceil(h / cell) + 2
   const grid = Array.from({ length: gw * gh }, () => rng.next())
@@ -389,7 +389,7 @@ function nearestRoad(map, tx, ty) {
 }
 
 // Breadth-first search over track and bridge tiles only (for carts).
-function roadPath(map, a, b) {
+export function roadPath(map, a, b) {
   const isRoad = (x, y) => isRoadish(map.get(x, y))
   const s = nearestRoad(map, a.x, a.y)
   const g = nearestRoad(map, b.x, b.y)
