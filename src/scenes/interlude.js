@@ -44,8 +44,14 @@ export function createInterlude({ heading, entries, onDone, rain: raining = true
       ctx.stroke()
       ctx.textAlign = 'left'
 
-      // the calendar: feast on the left, what happened on the right
-      let y = 180
+      // the calendar: feast on the left, what happened on the right. A long page closes up
+      // the gaps between entries so the last one never runs into the footer.
+      ctx.font = `20px ${FONT.body}`
+      const wrapped = entries.map((e) => wrap(ctx, e.text, 480))
+      const need = wrapped.reduce((sum, ls) => sum + Math.max(54, ls.length * 25 + 26), 0)
+      const room = VIEW_H - 78 - 168
+      const squeeze = need > room ? (need - room) / entries.length : 0
+      let y = need > room ? 168 : 180
       const n = shown()
       for (let k = 0; k < n; k++) {
         const e = entries[k]
@@ -61,9 +67,9 @@ export function createInterlude({ heading, entries, onDone, rain: raining = true
         ctx.textAlign = 'left'
         ctx.fillStyle = e.mark ? palette.get('rushlight') : parchment
         ctx.font = `20px ${FONT.body}`
-        const lines = wrap(ctx, e.text, 480)
+        const lines = wrapped[k]
         lines.forEach((l, j) => ctx.fillText(l, 362, y + j * 25))
-        y += Math.max(54, lines.length * 25 + 26)
+        y += Math.max(46, lines.length * 25 + 26 - squeeze)
       }
       ctx.globalAlpha = 1
 
@@ -219,6 +225,51 @@ export function candlemasInterlude(household) {
         feast: 'The Eve of Candlemas',
         date: '1 February',
         text: 'Walter and Hugh ride north before first light.',
+        mark: true,
+      },
+    ],
+  }
+}
+
+// Candlemas to Lady Day, 1349: the ride home from Lichfield, Lent, and the first deaths.
+// Fact: Ash Wednesday fell on 25 February 1349 and Mid-Lent Sunday on 22 March (Easter was
+// 12 April); "Remember, man, that thou art dust" at the giving of ashes; no meat in Lent.
+// The pestilence breaking out in Coventry in March (Gooder), Spon Street worst. Story: the
+// fuller's boy, his family, and Nicholas le Deyster.
+export function lentInterlude(household) {
+  const taken = household.flags.debt === 'taken'
+  const heardWells = household.heard.has('bathWells')
+  return {
+    heading: 'Lent',
+    entries: [
+      {
+        feast: 'St Blaise',
+        date: '3 February 1349',
+        text:
+          (taken
+            ? 'Home from Lichfield with twelve marks sewn into Hugh\u2019s jerkin. Alice counts them twice.'
+            : 'Home from Lichfield with Henry\u2019s sealed bond and nothing in the purse. Alice locks the bond in the chest with the deeds.') +
+          (heardWells ? ' Walter tells nobody what the clerk from Wells said.' : ''),
+      },
+      {
+        feast: 'Ash Wednesday',
+        date: '25 February',
+        text: 'Ashes at St Michael\u2019s. Remember, man, that thou art dust. Lent begins: no meat, no weddings, fish on every table.',
+      },
+      {
+        feast: 'St Gregory',
+        date: '12 March',
+        text: 'The thaw comes, and the rain with it. In Spon Street a fuller\u2019s boy falls sick, with a swelling under his arm. In three days he is dead.',
+      },
+      {
+        feast: 'Mid-Lent Sunday',
+        date: '22 March',
+        text: 'His mother, then his sister. Then Nicholas le Deyster, who dyed woad beside Roger. The priests go up and down Spon Street with the sacrament.',
+      },
+      {
+        feast: 'Lady Day',
+        date: '25 March',
+        text: 'The bell at St Michael\u2019s has tolled since first light. Walter goes to see who it is for.',
         mark: true,
       },
     ],

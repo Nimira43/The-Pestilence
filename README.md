@@ -33,6 +33,14 @@
    what the Bishop of Bath and Wells has written (how much Walter hears depends on how close he
    stands). The candles are blessed and lit one from another, back to the door. At the west
    front Henry Bonde makes his offer: twelve marks in silver now, or twenty at Michaelmas.
+   - *Lent* — an interlude: the ride home (with silver or a sealed bond), Ash Wednesday, the
+     thaw, and the first deaths in Spon Street.
+6. **Lady Day** (25 March 1349). The passing bell. Walter walks up Bayley Lane to St Michael's
+   and finds a burial in the north churchyard among the new graves: Nicholas le Deyster, under
+   the gild's pall, the gild's chaplain saying the office. Afterwards Roger, Geoffrey, the
+   widow, the sexton and the chaplain will speak with him if he goes to them. That evening
+   Maud's brother Robin is at the hearth: their mother is sick in Spon Street. Let Maud go home
+   to her, or keep her.
 
 ## Run
 
@@ -44,8 +52,9 @@ npm run dev
 Arrow keys or WASD to move. URL options:
 
 - `?seed=1234` a different map
-- `?scene=2`, `3`, `4` or `5` start at that scene's interlude; `?scene=home`, `spon`, `gild`,
-  `evening`, `mass`, `dinner`, `north` or `lichfield` to jump straight in
+- `?scene=2`, `3`, `4`, `5` or `6` start at that scene's interlude (press a key on the title
+  screen); `?scene=home`, `spon`, `gild`, `evening`, `mass`, `dinner`, `north`, `lichfield`,
+  `burial` or `maud` to jump straight in
 - `?children=away` start as if the children had been sent to Fillongley
 - `?speed=3` run time faster (for testing)
 
@@ -63,7 +72,9 @@ exposure figures, and `__scene` the current scene.
   following), sheep, carts
 - `src/world/home.js` Walter's house in Little Park Street (map and drawing)
 - `src/world/gildhall.js` St Mary's Hall, Bayley Lane (map and drawing)
-- `src/world/church.js` St Michael's church as it stood in 1348 (map and drawing)
+- `src/world/church.js` St Michael's church as it stood in 1348 (map and drawing); with
+  `{ spring: true }` the Lent 1349 version: a wider north churchyard with new graves, a north
+  door, the Lenten veil
 - `src/world/northGen.js` the Lichfield road: Fillongley, the Cole, Coleshill, the Tame, the
   heath; drawn by the Arden renderer in its winter dress (`{ winter: true }`)
 - `src/world/cathedral.js` Lichfield Cathedral from above, and spires (eight lit faces, a long
@@ -74,7 +85,8 @@ exposure figures, and `__scene` the current scene.
   the house (`home.js`), Spon Street (`sponStreet.js`), the gild (`gild.js`), the evening
   at home (`homeEvening.js`), Christmas Mass (`christmasMass.js`), Christmas dinner
   (`christmasDinner.js`), the ride north (`northRoad.js`), Candlemas at Lichfield
-  (`lichfield.js`)
+  (`lichfield.js`), the burial on Lady Day (`burial.js`), Maud and Robin at the hearth
+  (`maudChoice.js`)
 - `src/ui/hud.js` shared date-and-place panel, vignette, fades, end cards, murmurs
 - `src/ui/` parchment panels and wrapped text; `speech.js` (hearing by distance);
   `choice.js` (choice cards)

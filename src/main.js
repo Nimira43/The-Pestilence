@@ -11,9 +11,12 @@
 //          Candlemas             interlude, Twelfth Night to the Eve of Candlemas
 // Scene 5  The Lichfield road    the Eve of Candlemas 1349: the ride north, then Candlemas
 //                                at Lichfield Cathedral and Henry Bonde's offer
+//          Lent                  interlude, Candlemas to Lady Day: the first deaths in Spon Street
+// Scene 6  Lady Day              25 March 1349: a burial at St Michael's; Maud's brother at
+//                                the door
 //
-// URL options: ?seed=1234 for a different map; ?scene=2, 3, 4 or 5 to start at that scene's
-// interlude; ?scene=home, spon, gild, evening, mass, dinner, north or lichfield to jump
+// URL options: ?seed=1234 for a different map; ?scene=2, 3, 4, 5 or 6 to start at that scene's
+// interlude; ?scene=home, spon, gild, evening, mass, dinner, north, lichfield, burial or maud to jump
 // straight in;
 // ?children=away to start as if the children were sent to Fillongley; ?speed=4 to run time
 // faster when testing.
@@ -30,7 +33,10 @@ import {
   MICHAELMAS_TO_MARTINMAS,
   adventInterlude,
   candlemasInterlude,
+  lentInterlude,
 } from './scenes/interlude.js'
+import { createBurialScene } from './scenes/burial.js'
+import { createMaudChoiceScene } from './scenes/maudChoice.js'
 import { createNorthRoadScene } from './scenes/northRoad.js'
 import { createLichfieldScene } from './scenes/lichfield.js'
 import { createChristmasMassScene } from './scenes/christmasMass.js'
@@ -72,6 +78,9 @@ function begin(n) {
   else if (n === '5') toCandlemas()
   else if (n === 'north') toNorth()
   else if (n === 'lichfield') toLichfield()
+  else if (n === '6') toLent()
+  else if (n === 'burial') toBurial()
+  else if (n === 'maud') toMaud()
   else toFirstRide(seed)
 }
 
@@ -130,7 +139,19 @@ function toNorth() {
 }
 
 function toLichfield() {
-  set(createLichfieldScene({ household, onDone: toTitle }))
+  set(createLichfieldScene({ household, onDone: toLent }))
+}
+
+function toLent() {
+  set(createInterlude({ ...lentInterlude(household), onDone: toBurial }))
+}
+
+function toBurial() {
+  set(createBurialScene({ household, onDone: toMaud }))
+}
+
+function toMaud() {
+  set(createMaudChoiceScene({ household, onDone: toTitle }))
 }
 
 async function boot() {
