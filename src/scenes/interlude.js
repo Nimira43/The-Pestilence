@@ -275,3 +275,49 @@ export function lentInterlude(household) {
     ],
   }
 }
+
+// Lady Day to St Mark's Day, 1349: the worst weeks begin.
+// Fact: Palm Sunday 5 April and Easter Day 12 April 1349; yew and willow carried for palms in
+// England; deeds at St Mary's Hall, witnessed by the mayor, and households making over their
+// property to the gilds (after Agnes Bower, who kept a room for her bed). Story: the rest.
+export function eastertideInterlude(household) {
+  const maudWent = household.flags.maud === 'spon'
+  const away = household.flags.children === 'fillongley'
+  return {
+    heading: 'Eastertide',
+    entries: [
+      {
+        feast: 'Palm Sunday',
+        date: '5 April 1349',
+        text: maudWent
+          ? 'Maud\u2019s mother dies in the night. Maud stays to bury her, and to see to Robin.'
+          : 'Word comes that Maud\u2019s mother is dead. Maud was not there to close her eyes.',
+      },
+      {
+        feast: 'Easter Day',
+        date: '12 April',
+        text: maudWent
+          ? 'Maud comes back to Little Park Street, thinner, and says nothing about it. St Michael\u2019s is half empty for Easter.'
+          : 'St Michael\u2019s is half empty for Easter. The sexton has stopped counting.',
+      },
+      {
+        feast: 'St George',
+        date: '23 April',
+        text: 'At St Mary\u2019s Hall the mayor witnesses deed after deed. Agnes atte Well, three doors up, gives her house to the gild of St John and keeps a room for her bed.',
+      },
+      {
+        feast: 'St Mark\u2019s Eve',
+        date: '24 April',
+        text: away
+          ? 'A letter from Fillongley: the children are well. In Coventry the bells do not stop.'
+          : 'Alice keeps the children in the house. In Coventry the bells do not stop.',
+      },
+      {
+        feast: 'St Mark',
+        date: '25 April',
+        text: 'Before dawn, someone in the house is groaning.',
+        mark: true,
+      },
+    ],
+  }
+}

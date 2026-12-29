@@ -14,9 +14,12 @@
 //          Lent                  interlude, Candlemas to Lady Day: the first deaths in Spon Street
 // Scene 6  Lady Day              25 March 1349: a burial at St Michael's; Maud's brother at
 //                                the door
+//          Eastertide            interlude, Palm Sunday to St Mark's Day
+// Scene 7  The sickness          25–28 April 1349: someone in the house falls ill. Played as
+//                                Alice if it is Walter. Nurse at home, or send the others away.
 //
-// URL options: ?seed=1234 for a different map; ?scene=2, 3, 4, 5 or 6 to start at that scene's
-// interlude; ?scene=home, spon, gild, evening, mass, dinner, north, lichfield, burial or maud to jump
+// URL options: ?seed=1234 for a different map; ?scene=2, 3, 4, 5, 6 or 7 to start at that scene's
+// interlude; ?scene=home, spon, gild, evening, mass, dinner, north, lichfield, burial, maud or sick to jump
 // straight in;
 // ?children=away to start as if the children were sent to Fillongley; ?speed=4 to run time
 // faster when testing.
@@ -34,7 +37,9 @@ import {
   adventInterlude,
   candlemasInterlude,
   lentInterlude,
+  eastertideInterlude,
 } from './scenes/interlude.js'
+import { createSicknessScene } from './scenes/sickness.js'
 import { createBurialScene } from './scenes/burial.js'
 import { createMaudChoiceScene } from './scenes/maudChoice.js'
 import { createNorthRoadScene } from './scenes/northRoad.js'
@@ -81,6 +86,8 @@ function begin(n) {
   else if (n === '6') toLent()
   else if (n === 'burial') toBurial()
   else if (n === 'maud') toMaud()
+  else if (n === '7') toEastertide()
+  else if (n === 'sick') toSickness()
   else toFirstRide(seed)
 }
 
@@ -151,7 +158,21 @@ function toBurial() {
 }
 
 function toMaud() {
-  set(createMaudChoiceScene({ household, onDone: toTitle }))
+  set(createMaudChoiceScene({ household, onDone: toEastertide }))
+}
+
+function toEastertide() {
+  set(createInterlude({ ...eastertideInterlude(household), onDone: toSickness }))
+}
+
+// testing: ?sick=edith forces who falls ill; ?fate=live, die or lungs forces the outcome
+function toSickness() {
+  const force = {
+    sick: params.get('sick') ?? undefined,
+    fate: params.get('fate') ?? undefined,
+    seed: params.get('seed') ? Number(params.get('seed')) : undefined,
+  }
+  set(createSicknessScene({ household, onDone: toTitle, force }))
 }
 
 async function boot() {

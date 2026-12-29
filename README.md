@@ -41,6 +41,15 @@
    widow, the sexton and the chaplain will speak with him if he goes to them. That evening
    Maud's brother Robin is at the hearth: their mother is sick in Spon Street. Let Maud go home
    to her, or keep her.
+   - *Eastertide* — an interlude: Maud's mother dies; a half-empty Easter; deeds at St Mary's
+     Hall; St Mark's Day, before dawn, someone in the house is groaning.
+7. **The sickness** (25–28 April 1349). Someone in the house falls ill. Who it is depends on
+   hidden exposure and chance; whether they live is chance alone (about one in three through the
+   swellings, one in four for Edith, nobody if it reaches the lungs). If it is Walter, you play
+   Alice. Day 1: the chamber, the household has its say, then nurse them here with everyone
+   together, or send the others to Fillongley and nurse them yourself. Day 2: water from the
+   well in the yard. Day 3: the priest at the street door. The third night: the watch by the bed
+   until dawn, and the answer.
 
 ## Run
 
@@ -52,9 +61,12 @@ npm run dev
 Arrow keys or WASD to move. URL options:
 
 - `?seed=1234` a different map
-- `?scene=2`, `3`, `4`, `5` or `6` start at that scene's interlude (press a key on the title
+- `?scene=2`, `3`, `4`, `5`, `6` or `7` start at that scene's interlude (press a key on the title
   screen); `?scene=home`, `spon`, `gild`, `evening`, `mass`, `dinner`, `north`, `lichfield`,
-  `burial` or `maud` to jump straight in
+  `burial`, `maud` or `sick` to jump straight in
+- in the sickness scene, for testing: `?sick=edith` (or any of the household) forces who falls
+  ill, and `?fate=live`, `die` or `lungs` forces the outcome; otherwise it is a fresh roll every
+  time
 - `?children=away` start as if the children had been sent to Fillongley
 - `?speed=3` run time faster (for testing)
 
@@ -86,7 +98,9 @@ exposure figures, and `__scene` the current scene.
   at home (`homeEvening.js`), Christmas Mass (`christmasMass.js`), Christmas dinner
   (`christmasDinner.js`), the ride north (`northRoad.js`), Candlemas at Lichfield
   (`lichfield.js`), the burial on Lady Day (`burial.js`), Maud and Robin at the hearth
-  (`maudChoice.js`)
+  (`maudChoice.js`), the sickness in the house (`sickness.js`)
+- `src/core/state.js` also holds the sickness roll (`rollSickness`) and `markDead`; a death sets
+  `flags.dead`, and Walter's death passes the household to Alice (`flags.head`)
 - `src/ui/hud.js` shared date-and-place panel, vignette, fades, end cards, murmurs
 - `src/ui/` parchment panels and wrapped text; `speech.js` (hearing by distance);
   `choice.js` (choice cards)
