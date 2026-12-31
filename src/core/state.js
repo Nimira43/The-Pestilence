@@ -48,6 +48,11 @@ export function rollSickness(household, rng, candidates) {
   return { id, lives, lungs }
 }
 
+export function markRecovered(household, id) {
+  const m = household.members[id]
+  if (m) m.recovered = true
+}
+
 export function markDead(household, id, when) {
   const m = household.members[id]
   if (!m) return
@@ -63,3 +68,52 @@ export const NAMES = {
 }
 export const IS_MALE = { walter: true, thomas: true, hugh: true }
 export const CHILDREN = ['joan', 'thomas', 'margery']
+
+// ---------- Where everyone is, and the odds from here on (from May 1349) ----------
+// Fillongley is no refuge, only a different chance: Arden had the pestilence too (most of the
+// Prior's tenant households in Exhall, Keresley, Willenhall and Coundon died, Gooder). Whoever
+// is sent there carries their own risk with them, and a share of it reaches whoever is already
+// there. Each period, everyone alive has their own hidden chance of falling sick, from where
+// they are and what they have been near: it can be nobody, or several. Reasoned: survivors are
+// not taken again in the same outbreak.
+
+export function placeOf(household, id) {
+  const f = household.flags
+  if ((f.fillongley ?? []).includes(id)) return 'fillongley'
+  if (CHILDREN.includes(id) && f.children === 'fillongley') return 'fillongley'
+  return 'coventry'
+}
+
+// people arriving at Fillongley bring what they carry to whoever is already there
+export function carryRisk(household, arriving) {
+  const carried = arriving.reduce((sum, id) => sum + household.members[id].exposure, 0)
+  for (const [id, m] of Object.entries(household.members)) {
+    if (!m.alive || arriving.includes(id) || placeOf(household, id) !== 'fillongley') continue
+    m.exposure += Math.min(3, 0.25 * carried)
+  }
+}
+
+export function headOfHousehold(household) {
+  return ['walter', 'alice', 'joan', 'hugh', 'edith', 'thomas', 'maud', 'margery'].find(
+    (id) => household.members[id].alive,
+  )
+}
+
+export function heirOf(household) {
+  return ['thomas', 'joan', 'margery'].find((id) => household.members[id].alive)
+}
+
+// one period's roll for everyone: base is the chance in the air at each place this period
+export function rollPeriod(household, rng, base) {
+  const events = []
+  for (const [id, m] of Object.entries(household.members)) {
+    if (!m.alive || m.recovered) continue
+    const where = placeOf(household, id)
+    const p = 1 - Math.exp(-((base[where] ?? 0) + 0.03 * m.exposure))
+    if (rng.next() >= p) continue
+    const lungs = rng.next() < 0.15
+    const lives = !lungs && rng.next() < (id === 'edith' ? 0.25 : 0.35)
+    events.push({ id, where, lives, lungs })
+  }
+  return events
+}

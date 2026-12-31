@@ -1,6 +1,7 @@
 // An interlude between scenes: the weeks passing, told by the feasts of the church year.
 // Each entry appears in turn, like lines added to a calendar. Enter goes on.
 
+import { rollPeriod, markDead, markRecovered, headOfHousehold, placeOf, NAMES, IS_MALE } from '../core/state.js'
 import { VIEW_W, VIEW_H } from '../core/display.js'
 import { FONT } from '../core/fonts.js'
 import { palette, withAlpha } from '../core/palette.js'
@@ -65,7 +66,7 @@ export function createInterlude({ heading, entries, onDone, rain: raining = true
         ctx.fillStyle = withAlpha(dim, 0.7)
         ctx.fillText(e.date, 330, y + 20)
         ctx.textAlign = 'left'
-        ctx.fillStyle = e.mark ? palette.get('rushlight') : parchment
+        ctx.fillStyle = e.mark ? palette.get('rushlight') : e.sick ? '#d9a28a' : parchment
         ctx.font = `20px ${FONT.body}`
         const lines = wrapped[k]
         lines.forEach((l, j) => ctx.fillText(l, 362, y + j * 25))
@@ -320,4 +321,103 @@ export function eastertideInterlude(household) {
       },
     ],
   }
+}
+
+// St Vitalis to St Pancras, 1349: the height of it. The first of the per-person rolls is made
+// here, and whatever it brings is written into the calendar. Fact: Coventry's deeds peak in
+// May; on 7 May 1349 a man of the town borrowed £30 from a Coventry mercer, repayable at
+// Michaelmas (Gooder; not named here); Corley is two miles from Fillongley. Reasoned: sickness
+// in Arden by May. Story: the rest.
+export function mayInterlude(household, rng) {
+  const f = household.flags
+  const he = (id) => (IS_MALE[id] ? 'he' : 'she')
+  const him = (id) => (IS_MALE[id] ? 'him' : 'her')
+  const cap = (w) => w[0].toUpperCase() + w.slice(1)
+  const entries = []
+
+  // after the sickness in April
+  const april = f.sick
+  if (april) {
+    const n = NAMES[april]
+    entries.push({
+      feast: 'St Peter Martyr',
+      date: '29 April 1349',
+      text: household.members[april].alive
+        ? `${n} is up by the end of the week, as weak as a kitten. The bedding is burnt in the yard.`
+        : `The bedding ${n} died in is burnt in the yard. The house is scrubbed from end to end.`,
+    })
+  }
+  entries.push({
+    feast: 'May Day',
+    date: '1 May',
+    text: 'Nobody goes out at dawn to bring in the may. The bells for the dead begin before Prime.',
+  })
+  const atJohns = Object.keys(household.members).filter(
+    (id) => household.members[id].alive && placeOf(household, id) === 'fillongley',
+  )
+  entries.push({
+    feast: 'Holy Cross',
+    date: '3 May',
+    text: atJohns.length
+      ? 'A letter from John at Fillongley. There is sickness at Corley, two miles off. He has them sleep in the barn, away from his own.'
+      : 'Word from Fillongley: there is sickness at Corley, two miles off. John has shut his gate.',
+  })
+
+  // the roll: everyone, wherever they are
+  const events = rollPeriod(household, rng, { coventry: 0.1, fillongley: 0.05 })
+  const days = ['5 May', '8 May', '10 May', '11 May']
+  const told = events.slice(0, 3)
+  told.forEach((e, k) => {
+    const n = NAMES[e.id]
+    const where = e.where === 'fillongley'
+    let text
+    if (e.lives) {
+      markRecovered(household, e.id)
+      text = where
+        ? `At Fillongley, ${n} falls sick. John puts ${him(e.id)} in the byre, away from his own children. On the fourth day the swelling breaks, and ${he(e.id)} lives.`
+        : `${n} falls sick in the house. On the fourth day the swelling breaks, and ${he(e.id)} lives.`
+    } else {
+      markDead(household, e.id, days[k] + ' 1349')
+      const fast = e.lungs ? 'and in two days' : 'and on the third day'
+      text = where
+        ? `At Fillongley, ${n} falls sick, ${fast} ${he(e.id)} is dead. John buries ${him(e.id)} at Fillongley church. Nobody from Coventry can be there.`
+        : `${n} falls sick in the house, ${fast} ${he(e.id)} is dead. ${cap(he(e.id))} goes into the north churchyard under the gild\u2019s pall.`
+      if (e.id === 'walter') text += ' Alice is a widow.'
+    }
+    entries.push({ feast: k === 0 ? 'The height of it' : '', date: days[k], text, sick: true })
+  })
+  if (events.length > 3)
+    entries.push({ feast: '', date: '11 May', text: `And ${events.slice(3).map((e) => NAMES[e.id]).join(' and ')} as well. There is no time to write it all down.` })
+  const anyAlive = Object.values(household.members).some((m) => m.alive)
+  if (!events.length && anyAlive)
+    entries.push({ feast: 'The height of it', date: '5 May', text: 'Nobody in the household falls sick. Nobody dares to say so aloud.' })
+  household.flags.mayRoll = events
+
+  entries.push({
+    feast: '',
+    date: '7 May',
+    text: 'At the height of it, a man of the town borrows thirty pounds from a mercer, to repay at Michaelmas. Trade goes on.',
+  })
+  entries.sort((a, b) => parseInt(a.date) - parseInt(b.date) || 0)
+  // keep April's entry first (its date is in April)
+  entries.sort((a, b) => (a.date.includes('April') ? -1 : b.date.includes('April') ? 1 : 0))
+
+  const head = headOfHousehold(household)
+  if (head) {
+    const from = placeOf(household, head) === 'fillongley' ? ` rides in from Fillongley and` : ''
+    entries.push({
+      feast: 'St Pancras',
+      date: '12 May',
+      text: `The gild master sends for ${NAMES[head]}. ${cap(he(head))}${from} goes to St Mary\u2019s Hall.`,
+      mark: true,
+    })
+  } else {
+    entries.push({
+      feast: 'St Pancras',
+      date: '12 May',
+      text: 'The house in Little Park Street stands empty. In the gild\u2019s register, the clerk draws a line through each of their names.',
+      mark: true,
+    })
+  }
+  return { heading: 'May', entries, rain: false }
 }

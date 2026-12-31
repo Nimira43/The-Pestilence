@@ -20,7 +20,7 @@ import { FONT } from '../core/fonts.js'
 import { palette, withAlpha } from '../core/palette.js'
 import { input } from '../core/input.js'
 import { createRandom } from '../core/random.js'
-import { addExposure, rollSickness, markDead, NAMES, IS_MALE, CHILDREN } from '../core/state.js'
+import { addExposure, rollSickness, markDead, markRecovered, carryRisk, placeOf, NAMES, IS_MALE, CHILDREN } from '../core/state.js'
 import { generateHome, createHomeRenderer, HOUSE } from '../world/home.js'
 import { moveBody } from '../entities/movement.js'
 import { createPerson, walkToTarget, faceTowards, drawPerson } from '../entities/person.js'
@@ -60,7 +60,7 @@ export function createSicknessScene({ household, onDone, force = {} }) {
   // ---------- Who is in the house, and who falls ill ----------
   const away = household.flags.children === 'fillongley'
   const present = Object.keys(household.members).filter(
-    (id) => household.members[id].alive && !(away && CHILDREN.includes(id)),
+    (id) => household.members[id].alive && placeOf(household, id) === 'coventry',
   )
   const roll = rollSickness(household, rng, present)
   if (force.sick && present.includes(force.sick)) roll.id = force.sick
@@ -227,7 +227,9 @@ export function createSicknessScene({ household, onDone, force = {} }) {
           text = `Nobody leaves. ${helperId ? NAMES[helperId] + ' sits' : PlayerName + ' sits'} with ${Name} by day, and ${PlayerName} by night. The others keep to the hall, and pray, and listen.`
         } else {
           text = `By noon the cart is loaded. ${list} go out by Bishop\u2019s Bar on the Fillongley road, and ${PlayerName} stands in the street until they are out of sight.\n\nThe house is very quiet.`
-          household.flags.fillongley = others
+          // they carry what they have been near to whoever is already at John's
+          household.flags.fillongley = [...(household.flags.fillongley ?? []), ...others]
+          carryRisk(household, others)
           if (others.some((o) => CHILDREN.includes(o))) household.flags.children = 'fillongley'
           for (const o of others) people[o].hidden = true
         }
@@ -241,6 +243,7 @@ export function createSicknessScene({ household, onDone, force = {} }) {
     const sexton = `They bury ${him} the next morning in the north churchyard of St Michael\u2019s, under the gild\u2019s pall. The sexton had a grave ready. He has learnt to keep one ready.`
     if (roll.lives) {
       household.flags.recovered = sickId
+      markRecovered(household, sickId)
       return {
         heading: 'Dawn',
         text: `Towards dawn the swelling breaks, and the fever goes with it. ${Name} asks for water, drinks it, and sleeps until noon.\n\n${He} will live. Nobody in the house can say why, and nobody tries.`,

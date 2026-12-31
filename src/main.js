@@ -17,16 +17,21 @@
 //          Eastertide            interlude, Palm Sunday to St Mark's Day
 // Scene 7  The sickness          25–28 April 1349: someone in the house falls ill. Played as
 //                                Alice if it is Walter. Nurse at home, or send the others away.
+//          May                   interlude: the height of it. Everyone's own odds are rolled,
+//                                wherever they are (Fillongley is no refuge)
+// Scene 8  The gild bargain      St Pancras, 12 May 1349, St Mary's Hall: give the house to the
+//                                gild and keep the family in it, or keep it whole for the heir
 //
-// URL options: ?seed=1234 for a different map; ?scene=2, 3, 4, 5, 6 or 7 to start at that scene's
-// interlude; ?scene=home, spon, gild, evening, mass, dinner, north, lichfield, burial, maud or sick to jump
+// URL options: ?seed=1234 for a different map; ?scene=2, 3, 4, 5, 6, 7 or 8 to start at that scene's
+// interlude; ?scene=home, spon, gild, evening, mass, dinner, north, lichfield, burial, maud, sick or bargain to jump
 // straight in;
 // ?children=away to start as if the children were sent to Fillongley; ?speed=4 to run time
 // faster when testing.
 
 import { loadFonts } from './core/fonts.js'
 import { input } from './core/input.js'
-import { createHousehold } from './core/state.js'
+import { createHousehold, headOfHousehold, markDead } from './core/state.js'
+import { createRandom } from './core/random.js'
 import { createTitleScene } from './scenes/title.js'
 import { createJourneyScene } from './scenes/journey.js'
 import { createSponScene } from './scenes/sponStreet.js'
@@ -38,7 +43,9 @@ import {
   candlemasInterlude,
   lentInterlude,
   eastertideInterlude,
+  mayInterlude,
 } from './scenes/interlude.js'
+import { createGildBargainScene } from './scenes/gildBargain.js'
 import { createSicknessScene } from './scenes/sickness.js'
 import { createBurialScene } from './scenes/burial.js'
 import { createMaudChoiceScene } from './scenes/maudChoice.js'
@@ -71,6 +78,8 @@ function begin(n) {
   household = createHousehold()
   window.__household = household
   if (params.get('children') === 'away') household.flags.children = 'fillongley'
+  // testing: ?dead=walter,edith starts with them already dead
+  for (const id of (params.get('dead') ?? '').split(',').filter(Boolean)) markDead(household, id, 'before')
   if (n === '2') toWeeksOfRain()
   else if (n === 'home') toHome()
   else if (n === 'spon') toSpon()
@@ -88,6 +97,8 @@ function begin(n) {
   else if (n === 'maud') toMaud()
   else if (n === '7') toEastertide()
   else if (n === 'sick') toSickness()
+  else if (n === '8') toMay()
+  else if (n === 'bargain') toBargain()
   else toFirstRide(seed)
 }
 
@@ -172,7 +183,19 @@ function toSickness() {
     fate: params.get('fate') ?? undefined,
     seed: params.get('seed') ? Number(params.get('seed')) : undefined,
   }
-  set(createSicknessScene({ household, onDone: toTitle, force }))
+  set(createSicknessScene({ household, onDone: toMay, force }))
+}
+
+// a fresh roll every playthrough, unless ?seed= is given (for testing)
+const chance = createRandom(params.get('seed') ? Number(params.get('seed')) * 7919 : Date.now() >>> 0)
+
+function toMay() {
+  const page = mayInterlude(household, chance)
+  set(createInterlude({ ...page, onDone: headOfHousehold(household) ? toBargain : toTitle }))
+}
+
+function toBargain() {
+  set(createGildBargainScene({ household, onDone: toTitle }))
 }
 
 async function boot() {

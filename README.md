@@ -50,6 +50,18 @@
    together, or send the others to Fillongley and nurse them yourself. Day 2: water from the
    well in the yard. Day 3: the priest at the street door. The third night: the watch by the bed
    until dawn, and the answer.
+   - *May* — an interlude, the height of it. From here on everyone has their own hidden odds,
+     wherever they are: Fillongley is no refuge (whoever is sent there carries their risk to
+     whoever is already there, and Arden has the pestilence too). The first such roll is made
+     here and written into the calendar; it can take nobody, or several. Survivors are not
+     taken again.
+8. **The gild bargain** (St Pancras, 12 May 1349). Whoever now heads the household (Walter,
+   or Alice if he is dead, or Joan or Hugh) comes to St Mary's Hall, now an office: neighbours
+   wait down the hall to seal their deeds, the clerk writes, the mayor witnesses. Agnes atte
+   Well keeps six feet by six for her bed; Geoffrey le Spicer leaves his shop for masses; a
+   brother has news of Roger. The master puts the bargain: give the house to the gild and keep
+   the family in it for life, or keep it whole for the heir. If nobody is left, the story ends
+   in the gild's register.
 
 ## Run
 
@@ -61,9 +73,10 @@ npm run dev
 Arrow keys or WASD to move. URL options:
 
 - `?seed=1234` a different map
-- `?scene=2`, `3`, `4`, `5`, `6` or `7` start at that scene's interlude (press a key on the title
+- `?scene=2`, `3`, `4`, `5`, `6`, `7` or `8` start at that scene's interlude (press a key on the title
   screen); `?scene=home`, `spon`, `gild`, `evening`, `mass`, `dinner`, `north`, `lichfield`,
-  `burial`, `maud` or `sick` to jump straight in
+  `burial`, `maud`, `sick` or `bargain` to jump straight in
+- `?dead=walter,edith` (for testing) starts with those already dead; `?seed=` fixes the rolls
 - in the sickness scene, for testing: `?sick=edith` (or any of the household) forces who falls
   ill, and `?fate=live`, `die` or `lungs` forces the outcome; otherwise it is a fresh roll every
   time
@@ -98,9 +111,12 @@ exposure figures, and `__scene` the current scene.
   at home (`homeEvening.js`), Christmas Mass (`christmasMass.js`), Christmas dinner
   (`christmasDinner.js`), the ride north (`northRoad.js`), Candlemas at Lichfield
   (`lichfield.js`), the burial on Lady Day (`burial.js`), Maud and Robin at the hearth
-  (`maudChoice.js`), the sickness in the house (`sickness.js`)
-- `src/core/state.js` also holds the sickness roll (`rollSickness`) and `markDead`; a death sets
-  `flags.dead`, and Walter's death passes the household to Alice (`flags.head`)
+  (`maudChoice.js`), the sickness in the house (`sickness.js`), the gild bargain
+  (`gildBargain.js`)
+- `src/core/state.js` also holds the odds: `rollSickness` (one of those in the house, April),
+  `rollPeriod` (everyone's own chance, wherever they are, from May), `placeOf`, `carryRisk`
+  (what people sent to Fillongley carry to whoever is there), `headOfHousehold`, `markDead` and
+  `markRecovered`. 
 - `src/ui/hud.js` shared date-and-place panel, vignette, fades, end cards, murmurs
 - `src/ui/` parchment panels and wrapped text; `speech.js` (hearing by distance);
   `choice.js` (choice cards)
