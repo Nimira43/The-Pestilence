@@ -47,12 +47,23 @@ export function createInterlude({ heading, entries, onDone, rain: raining = true
 
       // the calendar: feast on the left, what happened on the right. A long page closes up
       // the gaps between entries so the last one never runs into the footer.
-      ctx.font = `20px ${FONT.body}`
-      const wrapped = entries.map((e) => wrap(ctx, e.text, 480))
-      const need = wrapped.reduce((sum, ls) => sum + Math.max(54, ls.length * 25 + 26), 0)
+      // a long page first closes up the gaps, then steps the type down a size, so the last
+      // entry never runs into the footer and no entry overlaps the next
       const room = VIEW_H - 78 - 168
-      const squeeze = need > room ? (need - room) / entries.length : 0
-      let y = need > room ? 168 : 180
+      let size = 20
+      let lineH = 25
+      let wrapped, need
+      for (;;) {
+        ctx.font = `${size}px ${FONT.body}`
+        wrapped = entries.map((e) => wrap(ctx, e.text, 480))
+        need = wrapped.reduce((sum, ls) => sum + Math.max(38, ls.length * lineH + 12), 0)
+        if (need <= room || size <= 15) break
+        size -= 1
+        lineH -= 1
+      }
+      const spare = Math.max(0, room - need)
+      const gap = 12 + Math.min(14, spare / entries.length)
+      let y = need > room - 40 ? 168 : 180
       const n = shown()
       for (let k = 0; k < n; k++) {
         const e = entries[k]
@@ -67,10 +78,10 @@ export function createInterlude({ heading, entries, onDone, rain: raining = true
         ctx.fillText(e.date, 330, y + 20)
         ctx.textAlign = 'left'
         ctx.fillStyle = e.mark ? palette.get('rushlight') : e.sick ? '#d9a28a' : parchment
-        ctx.font = `20px ${FONT.body}`
+        ctx.font = `${size}px ${FONT.body}`
         const lines = wrapped[k]
-        lines.forEach((l, j) => ctx.fillText(l, 362, y + j * 25))
-        y += Math.max(46, lines.length * 25 + 26 - squeeze)
+        lines.forEach((l, j) => ctx.fillText(l, 362, y + j * lineH))
+        y += Math.max(38, lines.length * lineH + gap)
       }
       ctx.globalAlpha = 1
 
@@ -365,32 +376,7 @@ export function mayInterlude(household, rng) {
 
   // the roll: everyone, wherever they are
   const events = rollPeriod(household, rng, { coventry: 0.1, fillongley: 0.05 })
-  const days = ['5 May', '8 May', '10 May', '11 May']
-  const told = events.slice(0, 3)
-  told.forEach((e, k) => {
-    const n = NAMES[e.id]
-    const where = e.where === 'fillongley'
-    let text
-    if (e.lives) {
-      markRecovered(household, e.id)
-      text = where
-        ? `At Fillongley, ${n} falls sick. John puts ${him(e.id)} in the byre, away from his own children. On the fourth day the swelling breaks, and ${he(e.id)} lives.`
-        : `${n} falls sick in the house. On the fourth day the swelling breaks, and ${he(e.id)} lives.`
-    } else {
-      markDead(household, e.id, days[k] + ' 1349')
-      const fast = e.lungs ? 'and in two days' : 'and on the third day'
-      text = where
-        ? `At Fillongley, ${n} falls sick, ${fast} ${he(e.id)} is dead. John buries ${him(e.id)} at Fillongley church. Nobody from Coventry can be there.`
-        : `${n} falls sick in the house, ${fast} ${he(e.id)} is dead. ${cap(he(e.id))} goes into the north churchyard under the gild\u2019s pall.`
-      if (e.id === 'walter') text += ' Alice is a widow.'
-    }
-    entries.push({ feast: k === 0 ? 'The height of it' : '', date: days[k], text, sick: true })
-  })
-  if (events.length > 3)
-    entries.push({ feast: '', date: '11 May', text: `And ${events.slice(3).map((e) => NAMES[e.id]).join(' and ')} as well. There is no time to write it all down.` })
-  const anyAlive = Object.values(household.members).some((m) => m.alive)
-  if (!events.length && anyAlive)
-    entries.push({ feast: 'The height of it', date: '5 May', text: 'Nobody in the household falls sick. Nobody dares to say so aloud.' })
+  entries.push(...sicknessEntries(household, events, ['5 May', '8 May', '10 May', '11 May'], 'The height of it'))
   household.flags.mayRoll = events
 
   entries.push({
@@ -420,4 +406,145 @@ export function mayInterlude(household, rng) {
     })
   }
   return { heading: 'May', entries, rain: false }
+}
+
+// What a period's roll brought, as calendar entries. The dead are buried where they fell:
+// the north churchyard of St Michael's, or Fillongley church.
+export function sicknessEntries(household, events, days, firstFeast) {
+  const he = (id) => (IS_MALE[id] ? 'he' : 'she')
+  const him = (id) => (IS_MALE[id] ? 'him' : 'her')
+  const cap = (w) => w[0].toUpperCase() + w.slice(1)
+  const out = []
+  // every roll is resolved, in order, whether or not there is room to tell it in full
+  const told = []
+  events.forEach((e, k) => {
+    const n = NAMES[e.id]
+    const away = e.where === 'fillongley'
+    const date = days[Math.min(k, days.length - 1)]
+    let text
+    if (e.lives) {
+      markRecovered(household, e.id)
+      text = away
+        ? `At Fillongley, ${n} falls sick. John puts ${him(e.id)} in the byre, away from his own children. On the fourth day the swelling breaks, and ${he(e.id)} lives.`
+        : `${n} falls sick in the house. On the fourth day the swelling breaks, and ${he(e.id)} lives.`
+    } else {
+      markDead(household, e.id, date + ' 1349')
+      household.members[e.id].buriedAt = e.where
+      const fast = e.lungs ? 'and in two days' : 'and on the third day'
+      text = away
+        ? `At Fillongley, ${n} falls sick, ${fast} ${he(e.id)} is dead. John buries ${him(e.id)} at Fillongley church.`
+        : `${n} falls sick in the house, ${fast} ${he(e.id)} is dead. ${cap(he(e.id))} goes into the north churchyard under the gild\u2019s pall.`
+    }
+    told.push({ e, text, date })
+  })
+  // who leads the house now, said once, after everything this period has taken
+  const deaths = events.filter((e) => !e.lives).map((e) => e.id)
+  const head = headOfHousehold(household)
+  let after = ''
+  if (deaths.includes('walter') && household.members.alice.alive) after = ' Alice is a widow.'
+  else if (head && deaths.some((id) => ['walter', 'alice', 'joan', 'hugh'].includes(id)) && head !== 'walter' && head !== 'alice')
+    after = ` ${NAMES[head]} is the head of what is left of the household.`
+
+  told.slice(0, 3).forEach((t, k) => {
+    out.push({ feast: k === 0 ? firstFeast : '', date: t.date, text: t.text + (k === Math.min(2, told.length - 1) ? after : ''), sick: true })
+  })
+  if (told.length > 3) {
+    const rest = told.slice(3).map(({ e }) => `${NAMES[e.id]}, who ${e.lives ? 'lives' : 'dies'}`)
+    out.push({ feast: '', date: days[days.length - 1], text: `And ${rest.join(', and ')}. There is no time to write it all down.` + after, sick: true })
+    // the "after" line belongs to the last entry when there are more than three
+    out[2].text = out[2].text.replace(after, '')
+  }
+  const anyAlive = Object.values(household.members).some((m) => m.alive)
+  if (!events.length && anyAlive)
+    out.push({ feast: firstFeast, date: days[0], text: 'Nobody in the household falls sick. Nobody dares to say so aloud.' })
+  return out
+}
+
+// Whitsun to St Laurence, 1349: the Empty Summer. The second per-person roll, with the town
+// quieter now and Arden worse. Fact: the Ordinance of Labourers, 18 June 1349 (reapers 2d a
+// day in the first week of August, 3d in the second, no food); the Prior, William Irreys, died
+// on 29 July 1349; Lammas, the loaf-mass of the first corn; Knighton's prices that year, a horse
+// for half a mark and a stone of wool for 9d. Reasoned: the ordinance cried at the Cross.
+// Story: Henry Bonde's fate (chance) and the rest.
+export function summerInterlude(household, rng) {
+  const f = household.flags
+  const head0 = headOfHousehold(household)
+  const heir = ['thomas', 'joan', 'margery'].find((id) => household.members[id].alive)
+  const entries = []
+  entries.push({
+    feast: 'Whitsun',
+    date: '31 May 1349',
+    text:
+      f.gild === 'given'
+        ? 'The gild\u2019s rent-roll has a new line: a rose at Midsummer, for the house in Little Park Street.'
+        : heir
+          ? `The house in Little Park Street is still whole, and still to be ${NAMES[heir]}\u2019s.`
+          : 'The house in Little Park Street is still whole. There is nobody now to leave it to.',
+  })
+  entries.push({
+    feast: '',
+    date: '18 June',
+    text: 'The crier reads the king\u2019s new ordinance at the Cross: no labourer to take more than he took before the pestilence.',
+  })
+  entries.push({
+    feast: 'Midsummer',
+    date: '24 June',
+    text: 'A year since Walter rode out to Fillongley with Thomas, in the rain.',
+    optional: true,
+  })
+
+  // the summer roll: the town quieter now, Arden worse
+  const events = rollPeriod(household, rng, { coventry: 0.04, fillongley: 0.09 })
+  entries.push(...sicknessEntries(household, events, ['2 July', '9 July', '16 July', '20 July'], 'St Swithun\u2019s weeks'))
+  f.summerRoll = events
+
+  entries.push({
+    feast: '',
+    date: '29 July',
+    text: 'The Prior, William Irreys, dies. The bells of Holy Trinity toll for the town\u2019s great lord.',
+  })
+  entries.push({
+    feast: 'Lammas',
+    date: '1 August',
+    text: 'No loaves of new corn this Lammas: in Arden it still stands, with nobody to cut it. A horse sells for half a mark.',
+  })
+
+  // Henry Bonde, and the Lichfield money: chance, like everything else
+  const henryDead = rng.next() < 0.4
+  f.henry = henryDead ? 'dead' : 'alive'
+  entries.push({
+    feast: '',
+    date: '4 August',
+    text:
+      f.debt === 'waited'
+        ? henryDead
+          ? 'Word from Lichfield: Henry Bonde is dead. His widow writes that there is no money, only fleeces rotting in the barn.'
+          : 'Henry Bonde writes from Lichfield: he lives, and he will pay the twenty marks at Michaelmas, if he can.'
+        : henryDead
+          ? 'Word from Lichfield: Henry Bonde is dead. The twelve marks are safe in the chest.'
+          : 'Henry Bonde writes from Lichfield. He lives. The twelve marks are long spent.',
+  })
+
+  const head = headOfHousehold(household)
+  if (head) {
+    const there = placeOf(household, head) === 'fillongley'
+    entries.push({
+      feast: 'St Laurence',
+      date: '10 August',
+      text: there
+        ? `At Fillongley the wheat is ripe. John and ${NAMES[head]} go out to look at it.`
+        : `${NAMES[head]} rides out to Fillongley, to see who is left, and to see to John\u2019s harvest.`,
+      mark: true,
+    })
+  } else {
+    entries.push({
+      feast: 'St Laurence',
+      date: '10 August',
+      text: 'The house in Little Park Street stands empty. In the gild\u2019s register, the clerk draws a line through each of their names.',
+      mark: true,
+    })
+  }
+  // a long page drops Midsummer first
+  const page = entries.length > 7 ? entries.filter((e) => !e.optional) : entries
+  return { heading: 'High Summer', entries: page, rain: false, headChanged: head !== head0 }
 }

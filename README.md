@@ -62,6 +62,17 @@
    brother has news of Roger. The master puts the bargain: give the house to the gild and keep
    the family in it for life, or keep it whole for the heir. If nobody is left, the story ends
    in the gild's register.
+   - *High Summer* — an interlude: the king's Ordinance of Labourers cried at the Cross (18
+     June); the summer's roll (the town quieter now, Arden worse); the Prior, William Irreys,
+     dies (29 July); no Lammas loaves; word from Lichfield of Henry Bonde, alive or dead, and
+     what that means for the debt.
+9. **Harvest** (St Laurence, 10 August 1349). Whoever heads the household rides out to
+   Fillongley on the first ride's road, now high summer and half empty: ripe corn uncut, doors
+   shut in Keresley and Corley, no carts, a whole flock dead in one pasture (Hugh rides along
+   if he can). At John's farm: whoever of the family is there, John and Isabel, and the graves
+   at Fillongley church for any who died there. The two reapers left want eightpence a day and
+   their food; the king's law says twopence or threepence and no food. Pay them and break the
+   law, or keep the law and let the corn rot.
 
 ## Run
 
@@ -73,10 +84,12 @@ npm run dev
 Arrow keys or WASD to move. URL options:
 
 - `?seed=1234` a different map
-- `?scene=2`, `3`, `4`, `5`, `6`, `7` or `8` start at that scene's interlude (press a key on the title
+- `?scene=2` to `9` start at that scene's interlude (press a key on the title
   screen); `?scene=home`, `spon`, `gild`, `evening`, `mass`, `dinner`, `north`, `lichfield`,
-  `burial`, `maud`, `sick` or `bargain` to jump straight in
-- `?dead=walter,edith` (for testing) starts with those already dead; `?seed=` fixes the rolls
+  `burial`, `maud`, `sick`, `bargain`, `harvestride` or `harvest` to jump straight in
+- for testing: `?dead=walter,edith` starts with those already dead (`?dead=margery@fillongley`
+  buries her at Fillongley); `?atjohns=alice,edith` puts them at Fillongley; `?seed=` fixes
+  the rolls
 - in the sickness scene, for testing: `?sick=edith` (or any of the household) forces who falls
   ill, and `?fate=live`, `die` or `lungs` forces the outcome; otherwise it is a fresh roll every
   time
@@ -112,11 +125,13 @@ exposure figures, and `__scene` the current scene.
   (`christmasDinner.js`), the ride north (`northRoad.js`), Candlemas at Lichfield
   (`lichfield.js`), the burial on Lady Day (`burial.js`), Maud and Robin at the hearth
   (`maudChoice.js`), the sickness in the house (`sickness.js`), the gild bargain
-  (`gildBargain.js`)
+  (`gildBargain.js`), the harvest ride (`harvestRide.js`) and John's farm (`harvest.js`)
+- `src/world/fillongley.js` John's farm, the wheat, and Fillongley church with its graves; the
+  Arden renderer also has a high-summer dress (`{ harvest: true }`)
 - `src/core/state.js` also holds the odds: `rollSickness` (one of those in the house, April),
   `rollPeriod` (everyone's own chance, wherever they are, from May), `placeOf`, `carryRisk`
   (what people sent to Fillongley carry to whoever is there), `headOfHousehold`, `markDead` and
-  `markRecovered`. 
+  `markRecovered`. Over many simulated households about a fifth have died by mid-May
 - `src/ui/hud.js` shared date-and-place panel, vignette, fades, end cards, murmurs
 - `src/ui/` parchment panels and wrapped text; `speech.js` (hearing by distance);
   `choice.js` (choice cards)

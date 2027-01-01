@@ -26,14 +26,24 @@ const WINTER = {
   'wood-moss': '#7d8a86',
 }
 
-export function createArdenRenderer(level, { winter = false } = {}) {
+// high summer 1349: the corn standing ripe and uncut, the tracks dry
+const HARVEST = {
+  'arden-field': '#a08a3e',
+  'arden-field-2': '#ad9748',
+  'arden-furrow': '#8a7434',
+  'arden-puddle': '#7d6749',
+  'arden-mud': '#7d6749',
+  'arden-track': '#8a7452',
+}
+
+export function createArdenRenderer(level, { winter = false, harvest = false } = {}) {
   const { map } = level
   const layer = document.createElement('canvas')
   layer.width = map.pxW
   layer.height = map.pxH
   const g = layer.getContext('2d')
   const rng = createRandom(level.seed ^ 0xa7de)
-  const C = (name) => (winter && WINTER[name]) || palette.get(name)
+  const C = (name) => (winter && WINTER[name]) || (harvest && HARVEST[name]) || palette.get(name)
   const frost = (x, y, n, a = 0.45) => {
     g.fillStyle = withAlpha('#e8eef0', a)
     for (let k = 0; k < n; k++) g.fillRect(x + rng.int(0, 15), y + rng.int(0, 15), 1, 1)
@@ -61,6 +71,13 @@ export function createArdenRenderer(level, { winter = false } = {}) {
             g.fillRect(x + rng.int(0, 14), y + rng.int(0, 14), 1, 2)
           g.globalAlpha = 1
           if (winter) frost(x, y, 7)
+          if (harvest) {
+            // ears of wheat, heavy and uncut
+            g.fillStyle = withAlpha('#d8bd62', 0.7)
+            for (let k = 0; k < 9; k++) g.fillRect(x + rng.int(0, 15), y + rng.int(0, 13), 1, 3)
+            g.fillStyle = withAlpha('#5a4a20', 0.35)
+            for (let k = 0; k < 3; k++) g.fillRect(x + rng.int(0, 15), y + rng.int(0, 14), 1, 2)
+          }
           break
         case T.HEATH:
           // open heath and common: heather, dead bracken, gorse in clumps

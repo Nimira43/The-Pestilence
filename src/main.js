@@ -21,16 +21,20 @@
 //                                wherever they are (Fillongley is no refuge)
 // Scene 8  The gild bargain      St Pancras, 12 May 1349, St Mary's Hall: give the house to the
 //                                gild and keep the family in it, or keep it whole for the heir
+//          High Summer           interlude, Whitsun to St Laurence: the summer's roll (Arden worse
+//                                now), the Prior's death, Henry Bonde and the Lichfield money
+// Scene 9  Harvest               St Laurence, 10 August 1349: the ride to Fillongley through
+//                                standing corn; John's farm; pay the reapers, or keep the law
 //
-// URL options: ?seed=1234 for a different map; ?scene=2, 3, 4, 5, 6, 7 or 8 to start at that scene's
-// interlude; ?scene=home, spon, gild, evening, mass, dinner, north, lichfield, burial, maud, sick or bargain to jump
+// URL options: ?seed=1234 for a different map; ?scene=2 to 9 to start at that scene's
+// interlude; ?scene=home, spon, gild, evening, mass, dinner, north, lichfield, burial, maud, sick, bargain, harvestride or harvest to jump
 // straight in;
 // ?children=away to start as if the children were sent to Fillongley; ?speed=4 to run time
 // faster when testing.
 
 import { loadFonts } from './core/fonts.js'
 import { input } from './core/input.js'
-import { createHousehold, headOfHousehold, markDead } from './core/state.js'
+import { createHousehold, headOfHousehold, placeOf, markDead } from './core/state.js'
 import { createRandom } from './core/random.js'
 import { createTitleScene } from './scenes/title.js'
 import { createJourneyScene } from './scenes/journey.js'
@@ -44,7 +48,10 @@ import {
   lentInterlude,
   eastertideInterlude,
   mayInterlude,
+  summerInterlude,
 } from './scenes/interlude.js'
+import { createHarvestRideScene } from './scenes/harvestRide.js'
+import { createHarvestScene } from './scenes/harvest.js'
 import { createGildBargainScene } from './scenes/gildBargain.js'
 import { createSicknessScene } from './scenes/sickness.js'
 import { createBurialScene } from './scenes/burial.js'
@@ -79,7 +86,14 @@ function begin(n) {
   window.__household = household
   if (params.get('children') === 'away') household.flags.children = 'fillongley'
   // testing: ?dead=walter,edith starts with them already dead
-  for (const id of (params.get('dead') ?? '').split(',').filter(Boolean)) markDead(household, id, 'before')
+  // ?dead=thomas@fillongley marks where they are buried; ?atjohns=alice,edith puts them at Fillongley
+  for (const entry of (params.get('dead') ?? '').split(',').filter(Boolean)) {
+    const [id, where] = entry.split('@')
+    markDead(household, id, '20 May 1349')
+    if (where) household.members[id].buriedAt = where
+  }
+  const atJohns = (params.get('atjohns') ?? '').split(',').filter(Boolean)
+  if (atJohns.length) household.flags.fillongley = atJohns
   if (n === '2') toWeeksOfRain()
   else if (n === 'home') toHome()
   else if (n === 'spon') toSpon()
@@ -99,6 +113,9 @@ function begin(n) {
   else if (n === 'sick') toSickness()
   else if (n === '8') toMay()
   else if (n === 'bargain') toBargain()
+  else if (n === '9') toSummer()
+  else if (n === 'harvestride') toHarvestRide()
+  else if (n === 'harvest') toHarvest()
   else toFirstRide(seed)
 }
 
@@ -195,7 +212,22 @@ function toMay() {
 }
 
 function toBargain() {
-  set(createGildBargainScene({ household, onDone: toTitle }))
+  set(createGildBargainScene({ household, onDone: toSummer }))
+}
+
+function toSummer() {
+  const page = summerInterlude(household, chance)
+  const head = headOfHousehold(household)
+  const next = !head ? toTitle : placeOf(household, head) === 'fillongley' ? toHarvest : toHarvestRide
+  set(createInterlude({ ...page, onDone: next }))
+}
+
+function toHarvestRide() {
+  set(createHarvestRideScene({ household, seed, onDone: toHarvest }))
+}
+
+function toHarvest() {
+  set(createHarvestScene({ household, onDone: toTitle }))
 }
 
 async function boot() {
